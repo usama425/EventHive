@@ -1,0 +1,268 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="eh-web eh-event">
+	<section class="eh-hero" {% if event.banner_image %}style="background-image: linear-gradient(rgba(17, 24, 39, .55), rgba(17, 24, 39, .75)), url('{{ event.banner_image }}')"{% endif %}>
+		<div class="eh-hero__chips">
+			<span class="eh-chip">{{ _(event.event_type) }}</span>
+			<span class="eh-chip">{{ _(event.event_format) }}</span>
+		</div>
+		<h1 class="eh-hero__title">{{ event.event_name|e }}</h1>
+		<div class="eh-hero__when">{{ info.when }}</div>
+		<div class="eh-hero__where">
+			{% if venue %}{{ venue.venue_name|e }}{% if venue.city %}, {{ venue.city|e }}{% endif %}{% else %}{{ (event.online_platform or _("Online"))|e }}{% endif %}
+		</div>
+		{% if event.short_description %}<p class="eh-hero__summary">{{ event.short_description|e }}</p>{% endif %}
+		<div class="eh-hero__actions">
+			{% if tickets and not closed_reason %}<a class="btn btn-primary btn-lg" href="#tickets">{{ _("Get Tickets") }}</a>{% endif %}
+			<a class="btn btn-default btn-lg eh-btn-ghost" href="/api/method/event_hive.portal_api.calendar?event={{ event.name }}">{{ _("Add to Calendar") }}</a>
+		</div>
+	</section>
+
+	{% if event.status == "Cancelled" %}
+	<div class="eh-banner eh-banner--red">{{ _("This event has been cancelled. Everyone who booked has been contacted about their refund.") }}</div>
+	{% elif closed_reason %}
+	<div class="eh-banner">{{ closed_reason }}</div>
+	{% endif %}
+	{% if offer %}
+	<div class="eh-banner eh-banner--green">{{ _("Good news, {0}: {1} ticket(s) are held for you until {2}. Book them below.").format(offer.full_name|e, offer.quantity, frappe.format(offer.offer_expires, "Datetime")) }}</div>
+	{% endif %}
+
+	<div class="eh-layout">
+		<main class="eh-main">
+			{% if event.description %}
+			<section class="eh-section">
+				<h2>{{ _("About") }}</h2>
+				<div class="eh-prose">{{ event.description }}</div>
+			</section>
+			{% endif %}
+
+			{% if agenda %}
+			<section class="eh-section" id="agenda">
+				<h2>{{ _("Agenda") }}</h2>
+				<div class="eh-tabs">
+					{% for day in agenda %}<button class="eh-tab {% if loop.first %}eh-tab--on{% endif %}" data-day="{{ loop.index }}">{{ day.label }}</button>{% endfor %}
+				</div>
+				{% for day in agenda %}
+				<div class="eh-day" data-day="{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>
+					{% for s in day.sessions %}
+					<div class="eh-session" style="border-left-color: {{ s.color }}">
+						<div class="eh-session__time">{{ s.time }}{% if s.room_name %}<div class="eh-muted">{{ s.room_name|e }}</div>{% endif %}</div>
+						<div class="eh-session__body">
+							<div class="eh-session__title">{{ s.title|e }}</div>
+							<div class="eh-session__meta">
+								<span>{{ _(s.session_type) }}</span>{% if s.track %}<span>{{ s.track|e }}</span>{% endif %}{% if s.level and s.level != "All Levels" %}<span>{{ _(s.level) }}</span>{% endif %}
+								{% if s.requires_booking %}<span class="eh-pill">{% if s.seats_left == 0 %}{{ _("Full") }}{% elif s.seats_left is not none %}{{ _("{0} seats left").format(s.seats_left) }}{% else %}{{ _("Book a seat") }}{% endif %}</span>{% endif %}
+							</div>
+							{% if s.speakers %}<div class="eh-session__speakers">{% for sp in s.speakers %}{{ sp.speaker_name|e }}{% if sp.role != "Speaker" %} ({{ _(sp.role) }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+							{% if s.description %}<details class="eh-session__more"><summary>{{ _("More") }}</summary><div class="eh-prose">{{ s.description }}</div></details>{% endif %}
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+				{% endfor %}
+			</section>
+			{% endif %}
+
+			{% if speakers %}
+			<section class="eh-section" id="speakers">
+				<h2>{{ _("Speakers") }}</h2>
+				<div class="eh-speakers">
+					{% for sp in speakers %}
+					<div class="eh-speaker">
+						{% if sp.photo %}<img class="eh-speaker__photo" src="{{ sp.photo }}" alt="{{ sp.full_name|e }}" loading="lazy">{% else %}<div class="eh-speaker__photo eh-speaker__initials">{{ sp.full_name[:1]|e }}</div>{% endif %}
+						<div class="eh-speaker__name">{{ sp.full_name|e }}</div>
+						<div class="eh-muted">{{ (sp.designation or "")|e }}{% if sp.designation and sp.company %}, {% endif %}{{ (sp.company or "")|e }}</div>
+						{% if sp.bio %}<details class="eh-speaker__bio"><summary>{{ _("Bio") }}</summary><div class="eh-prose">{{ sp.bio }}</div></details>{% endif %}
+					</div>
+					{% endfor %}
+				</div>
+			</section>
+			{% endif %}
+
+			{% if sponsor_tiers %}
+			<section class="eh-section" id="sponsors">
+				<h2>{{ _("Sponsors") }}</h2>
+				{% for tier in sponsor_tiers %}
+				<div class="eh-tier">
+					<div class="eh-tier__name">{{ tier.package|e }}</div>
+					<div class="eh-logos eh-logos--{{ (tier.logo_size or 'Medium')|lower|replace(' ', '-') }}">
+						{% for sp in tier.sponsors %}
+						<a class="eh-logo" href="{{ sp.website or '#' }}" target="_blank" rel="noopener" title="{{ sp.sponsor|e }}">
+							{% if sp.logo and tier.logo_size != "Name Only" %}<img src="{{ sp.logo }}" alt="{{ sp.sponsor|e }}" loading="lazy">{% else %}<span>{{ sp.sponsor|e }}</span>{% endif %}
+						</a>
+						{% endfor %}
+					</div>
+				</div>
+				{% endfor %}
+			</section>
+			{% endif %}
+
+			{% if venue %}
+			<section class="eh-section" id="venue">
+				<h2>{{ _("Venue") }}</h2>
+				<div class="eh-venue">
+					<div>
+						<div class="eh-venue__name">{{ venue.venue_name|e }}</div>
+						<div class="eh-pre eh-muted">{{ (venue.address or "")|e }}</div>
+						{% if venue.directions %}<p class="eh-pre">{{ venue.directions|e }}</p>{% endif %}
+						{% if venue.facilities %}<p class="eh-pre eh-muted">{{ venue.facilities|e }}</p>{% endif %}
+						{% if venue.map_url %}<a href="{{ venue.map_url }}" target="_blank" rel="noopener">{{ _("Directions") }}</a>{% endif %}
+					</div>
+					{% if map_url %}<iframe class="eh-map" src="{{ map_url }}" loading="lazy" title="{{ _('Map') }}"></iframe>{% endif %}
+				</div>
+			</section>
+			{% endif %}
+		</main>
+
+		<aside class="eh-side">
+			<div class="eh-card eh-tickets" id="tickets">
+				<h3>{{ _("Tickets") }}</h3>
+				{% if closed_reason and not offer %}
+					<p class="eh-muted">{{ closed_reason }}</p>
+				{% elif waitlist %}
+					<p>{{ _("Sold out. Join the waitlist and we'll email you if tickets come back.") }}</p>
+					<form class="eh-form eh-waitlist">
+						<input class="form-control" name="full_name" placeholder="{{ _('Your name') }}" required>
+						<input class="form-control" name="email" type="email" placeholder="{{ _('Email') }}" required>
+						<select class="form-control" name="ticket_type">
+							<option value="">{{ _("Any ticket") }}</option>
+							{% for t in tickets %}<option value="{{ t.name }}">{{ t.ticket_name|e }}</option>{% endfor %}
+						</select>
+						<input class="form-control" name="quantity" type="number" min="1" max="10" value="1">
+						<button class="btn btn-primary btn-block" type="submit">{{ _("Join the Waitlist") }}</button>
+					</form>
+				{% elif not tickets %}
+					<p class="eh-muted">{{ _("Tickets are not on sale yet.") }}</p>
+				{% else %}
+					<div class="eh-ticket-list"></div>
+					{% if has_codes and not offer %}
+					<details class="eh-code">
+						<summary>{{ _("Have a discount or access code?") }}</summary>
+						<div class="eh-code__row"><input class="form-control" name="code" placeholder="{{ _('Code') }}"><button class="btn btn-default eh-code__apply">{{ _("Apply") }}</button></div>
+						<div class="eh-code__message eh-muted"></div>
+					</details>
+					{% endif %}
+					<div class="eh-order"><span class="eh-order__count"></span><button class="btn btn-primary btn-lg btn-block eh-order__go" disabled>{{ _("Continue") }}</button></div>
+				{% endif %}
+			</div>
+			{% if cfp_open %}
+			<div class="eh-card">
+				<h3>{{ _("Call for Papers") }}</h3>
+				<p class="eh-muted">{{ _("We're looking for speakers. Share your story with the community.") }}</p>
+				<a class="btn btn-default btn-block" href="/call-for-papers?event={{ event.name }}">{{ _("Submit a Talk") }}</a>
+			</div>
+			{% endif %}
+			<div class="eh-card eh-muted eh-small">
+				{{ _("Organised by {0}").format((event.organiser or org_name or "")|e) }}{% if event.contact_email %} · <a href="mailto:{{ event.contact_email }}">{{ event.contact_email|e }}</a>{% endif %}
+			</div>
+		</aside>
+	</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const data = {{ page_data | tojson }};
+	const $root = $(".eh-event");
+	const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
+	const qty = {};
+	let code = "";
+
+	$root.on("click", ".eh-tab", function () {
+		const day = $(this).data("day");
+		$root.find(".eh-tab").removeClass("eh-tab--on");
+		$(this).addClass("eh-tab--on");
+		$root.find(".eh-day").attr("hidden", true).filter(`[data-day="${day}"]`).attr("hidden", false);
+	});
+
+	function render() {
+		const rows = data.tickets.map((t) => {
+			const n = qty[t.name] || 0;
+			const blocked = !!t.state;
+			return `<div class="eh-ticket-row ${blocked ? "eh-ticket-row--off" : ""}">
+				<div class="eh-ticket-row__info">
+					<div class="eh-ticket-row__name">${esc(t.ticket_name)}${t.hidden ? ` <span class="eh-pill">${__("Unlocked")}</span>` : ""}</div>
+					<div class="eh-ticket-row__price">${esc(t.price_label)}</div>
+					${t.description ? `<div class="eh-muted eh-small">${esc(t.description)}</div>` : ""}
+					${t.state_label ? `<div class="eh-small eh-warn">${esc(t.state_label)}</div>` : t.left ? `<div class="eh-small eh-warn">${__("Only {0} left", [t.left])}</div>` : ""}
+					${t.requires_approval ? `<div class="eh-small eh-muted">${__("Organisers approve these bookings before payment.")}</div>` : ""}
+				</div>
+				${blocked ? "" : `<div class="eh-qty"><button data-minus="${esc(t.name)}" ${n ? "" : "disabled"}>−</button><span>${n}</span><button data-plus="${esc(t.name)}" ${n >= t.max ? "disabled" : ""}>+</button></div>`}
+			</div>`;
+		});
+		$root.find(".eh-ticket-list").html(rows.join(""));
+		const total = Object.values(qty).reduce((a, b) => a + b, 0);
+		$root.find(".eh-order__count").text(total ? __("{0} ticket(s)", [total]) : "");
+		$root.find(".eh-order__go").prop("disabled", !total);
+	}
+
+	$root.on("click", "[data-plus]", function () {
+		const name = $(this).data("plus");
+		const t = data.tickets.find((x) => x.name === name);
+		const total = Object.values(qty).reduce((a, b) => a + b, 0);
+		const limit = data.offer ? data.offer.quantity : data.max_per_order;
+		if (total >= limit) {
+			frappe.msgprint(__("You can book at most {0} tickets in one order.", [limit]));
+			return;
+		}
+		qty[name] = Math.min(t.max, (qty[name] || 0) + 1);
+		if (qty[name] < t.min) qty[name] = Math.min(t.max, t.min);
+		render();
+	});
+	$root.on("click", "[data-minus]", function () {
+		const name = $(this).data("minus");
+		const t = data.tickets.find((x) => x.name === name);
+		qty[name] = Math.max(0, (qty[name] || 0) - 1);
+		if (qty[name] && qty[name] < t.min) qty[name] = 0;
+		render();
+	});
+
+	$root.on("click", ".eh-code__apply", (e) => {
+		e.preventDefault();
+		const value = $root.find("input[name=code]").val().trim();
+		if (!value) return;
+		frappe.call({
+			method: "event_hive.portal_api.ticket_options",
+			args: { event: data.event, code: value },
+			callback: (r) => {
+				data.tickets = r.message.tickets;
+				code = value;
+				$root.find(".eh-code__message").text(r.message.message || "");
+				render();
+			},
+		});
+	});
+
+	$root.on("click", ".eh-order__go", () => {
+		const parts = Object.entries(qty).filter(([, n]) => n > 0).map(([name, n]) => `${name}:${n}`);
+		const params = new URLSearchParams({ event: data.event, t: parts.join(",") });
+		if (code) params.set("code", code);
+		if (data.offer) {
+			params.set("offer", data.offer.name);
+			params.set("key", data.offer.key);
+		}
+		window.location.href = `/event-checkout?${params.toString()}`;
+	});
+
+	$root.on("submit", ".eh-waitlist", function (e) {
+		e.preventDefault();
+		const form = Object.fromEntries(new FormData(this).entries());
+		frappe.call({
+			method: "event_hive.portal_api.join_waitlist",
+			args: { event: data.event, full_name: form.full_name, email: form.email, quantity: parseInt(form.quantity || "1", 10), ticket_type: form.ticket_type || null },
+			callback: (r) => {
+				$(this).replaceWith(`<p class="eh-success">${__("You're on the waitlist, number {0}. We'll email you if tickets become available.", [r.message.position])}</p>`);
+			},
+		});
+	});
+
+	if (data.offer) {
+		const t = data.tickets.find((x) => x.name === data.offer.ticket_type);
+		if (t) qty[t.name] = Math.min(t.max, data.offer.quantity);
+	}
+	if ($root.find(".eh-ticket-list").length) render();
+});
+</script>
+{% endblock %}

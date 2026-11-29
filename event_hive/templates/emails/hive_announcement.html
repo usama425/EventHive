@@ -1,0 +1,2 @@
+<div>{{ message }}</div>
+<p style="color:#6b7280;font-size:12px;margin-top:18px">{{ _("You are receiving this because of {0}.").format(event.title|e) }}{% if recipient.link %} <a href="{{ recipient.link }}">{{ _("Your ticket") }}</a>{% endif %}</p>

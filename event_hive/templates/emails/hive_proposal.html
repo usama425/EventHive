@@ -1,0 +1,14 @@
+<p>{{ _("Hello {0},").format(proposal.speaker_name|e) }}</p>
+{% if kind == "received" %}
+<p>{{ _("Thank you for submitting {0} to {1}. The programme team will review it; we'll email you with the decision.").format("<b>" ~ (proposal.title|e) ~ "</b>", event.title|e) }}</p>
+{% elif kind == "Accepted" %}
+<p>{{ _("We're delighted to tell you that {0} has been accepted for {1}!").format("<b>" ~ (proposal.title|e) ~ "</b>", event.title|e) }}</p>
+<p>{{ _("We'll be in touch about the time slot, your speaker pass and travel.") }}</p>
+{% elif kind == "Waitlisted" %}
+<p>{{ _("Thank you for {0}. It's on our reserve list for {1}: we'll let you know if a slot opens up.").format("<b>" ~ (proposal.title|e) ~ "</b>", event.title|e) }}</p>
+{% else %}
+<p>{{ _("Thank you for submitting {0} to {1}. We had many strong proposals and, unfortunately, couldn't include yours this time.").format("<b>" ~ (proposal.title|e) ~ "</b>", event.title|e) }}</p>
+{% endif %}
+{% if kind != "received" and proposal.decision_notes %}<p style="white-space:pre-line">{{ proposal.decision_notes|e }}</p>{% endif %}
+<p><a href="{{ link }}">{{ _("Your proposals") }}</a></p>
+<p>{{ org.name|e }}</p>

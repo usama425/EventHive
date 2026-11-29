@@ -1,0 +1,708 @@
+{
+ "actions": [],
+ "allow_guest_to_view": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-19 10:00:00.000000",
+ "default_print_format": "EventHive Run Sheet",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "event_name",
+  "event_type",
+  "event_format",
+  "status",
+  "column_break_2",
+  "starts_on",
+  "ends_on",
+  "currency",
+  "column_break_3",
+  "organiser",
+  "contact_email",
+  "sales_paused",
+  "section_break_4",
+  "venue",
+  "column_break_5",
+  "online_platform",
+  "online_url",
+  "section_break_6",
+  "published",
+  "route",
+  "banner_image",
+  "column_break_7",
+  "short_description",
+  "show_agenda",
+  "show_speakers",
+  "show_sponsors",
+  "column_break_8",
+  "show_remaining",
+  "low_stock_threshold",
+  "section_break_9",
+  "description",
+  "tab_break_10",
+  "section_break_11",
+  "registration_opens",
+  "registration_closes",
+  "capacity",
+  "column_break_12",
+  "enable_waitlist",
+  "max_tickets_per_order",
+  "column_break_13",
+  "attendee_details",
+  "collect_company",
+  "collect_phone",
+  "section_break_14",
+  "questions",
+  "section_break_15",
+  "allow_cancellation",
+  "column_break_16",
+  "full_refund_days",
+  "partial_refund_days",
+  "partial_refund_percent",
+  "tab_break_17",
+  "section_break_18",
+  "team",
+  "tab_break_19",
+  "section_break_20",
+  "budget_lines",
+  "column_break_21",
+  "total_budget",
+  "tab_break_22",
+  "section_break_23",
+  "badge_color",
+  "column_break_24",
+  "certificate_signatory",
+  "certificate_signatory_title",
+  "certificate_hours",
+  "tab_break_25",
+  "section_break_26",
+  "accepting_proposals",
+  "proposal_deadline",
+  "column_break_27",
+  "proposal_guidelines",
+  "tab_break_28",
+  "section_break_29",
+  "tickets_sold",
+  "checked_in_count",
+  "column_break_30",
+  "ticket_revenue",
+  "sponsorship_revenue",
+  "column_break_31",
+  "average_rating",
+  "nps",
+  "feedback_requested_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Event"
+  },
+  {
+   "default": "EV-.YY.-.###",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "EV-.YY.-.###",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "event_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Event Name",
+   "reqd": 1
+  },
+  {
+   "default": "Conference",
+   "fieldname": "event_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Conference\nSummit\nWorkshop\nMeetup\nSeminar\nWebinar\nExhibition\nConcert\nFestival\nSports\nFundraiser\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "In Person",
+   "fieldname": "event_format",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Format",
+   "options": "In Person\nOnline\nHybrid",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nPublished\nSales Closed\nLive\nCompleted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "starts_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Starts",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ends_on",
+   "fieldtype": "Datetime",
+   "label": "Ends",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Empty = the organiser in EventHive Settings.",
+   "fieldname": "organiser",
+   "fieldtype": "Data",
+   "label": "Organiser"
+  },
+  {
+   "description": "Replies to attendee emails go here.",
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "sales_paused",
+   "fieldtype": "Check",
+   "label": "Pause Ticket Sales"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Where"
+  },
+  {
+   "depends_on": "eval:doc.event_format != 'Online'",
+   "fieldname": "venue",
+   "fieldtype": "Link",
+   "label": "Venue",
+   "mandatory_depends_on": "eval:doc.event_format != 'Online'",
+   "options": "Hive Venue"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.event_format != 'In Person'",
+   "description": "E.g. Zoom, Teams, YouTube Live.",
+   "fieldname": "online_platform",
+   "fieldtype": "Data",
+   "label": "Online Platform"
+  },
+  {
+   "depends_on": "eval:doc.event_format != 'In Person'",
+   "description": "Only ticket holders see it: on their booking page and in the reminders.",
+   "fieldname": "online_url",
+   "fieldtype": "Data",
+   "label": "Joining Link",
+   "options": "URL"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Website"
+  },
+  {
+   "description": "Lists the event at /events and opens its page.",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Published on the Website",
+   "no_copy": 1
+  },
+  {
+   "description": "Created from the event name when the event is published.",
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Page Address",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "banner_image",
+   "fieldtype": "Attach Image",
+   "label": "Banner Image"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "One or two lines for the events list and link previews.",
+   "fieldname": "short_description",
+   "fieldtype": "Small Text",
+   "label": "Summary"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_agenda",
+   "fieldtype": "Check",
+   "label": "Show the Agenda"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_speakers",
+   "fieldtype": "Check",
+   "label": "Show the Speakers"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_sponsors",
+   "fieldtype": "Check",
+   "label": "Show the Sponsors"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_remaining",
+   "fieldtype": "Check",
+   "label": "Show How Many Tickets Are Left"
+  },
+  {
+   "default": "20",
+   "depends_on": "show_remaining",
+   "fieldname": "low_stock_threshold",
+   "fieldtype": "Int",
+   "label": "When Fewer Than"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "About the Event"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "tab_break_10",
+   "fieldtype": "Tab Break",
+   "label": "Registration"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Registration"
+  },
+  {
+   "description": "Empty = as soon as the event is published.",
+   "fieldname": "registration_opens",
+   "fieldtype": "Datetime",
+   "label": "Registration Opens"
+  },
+  {
+   "description": "Empty = when the event starts.",
+   "fieldname": "registration_closes",
+   "fieldtype": "Datetime",
+   "label": "Registration Closes"
+  },
+  {
+   "description": "Across all ticket types. 0 = only the ticket types' own limits.",
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Total Capacity"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_waitlist",
+   "fieldtype": "Check",
+   "label": "Waitlist When Sold Out"
+  },
+  {
+   "description": "0 = the default in EventHive Settings.",
+   "fieldname": "max_tickets_per_order",
+   "fieldtype": "Int",
+   "label": "Most Tickets in One Order"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Each Ticket",
+   "description": "Each Ticket = a name and email for every ticket, so badges are personal.",
+   "fieldname": "attendee_details",
+   "fieldtype": "Select",
+   "label": "Collect Details",
+   "options": "Each Ticket\nBuyer Only"
+  },
+  {
+   "default": "1",
+   "fieldname": "collect_company",
+   "fieldtype": "Check",
+   "label": "Ask for Company and Job Title"
+  },
+  {
+   "fieldname": "collect_phone",
+   "fieldtype": "Check",
+   "label": "Ask for a Phone Number"
+  },
+  {
+   "description": "Extra questions on the checkout form, e.g. dietary needs or T-shirt size.",
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Registration Questions"
+  },
+  {
+   "fieldname": "questions",
+   "fieldtype": "Table",
+   "label": "Questions",
+   "options": "Hive Event Question"
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Cancellations and Refunds"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_cancellation",
+   "fieldtype": "Check",
+   "label": "Buyers Can Cancel Online"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "allow_cancellation",
+   "fieldname": "full_refund_days",
+   "fieldtype": "Int",
+   "label": "Full Refund Until (Days Before)"
+  },
+  {
+   "depends_on": "allow_cancellation",
+   "fieldname": "partial_refund_days",
+   "fieldtype": "Int",
+   "label": "Partial Refund Until (Days Before)"
+  },
+  {
+   "depends_on": "allow_cancellation",
+   "fieldname": "partial_refund_percent",
+   "fieldtype": "Percent",
+   "label": "Partial Refund (%)"
+  },
+  {
+   "fieldname": "tab_break_17",
+   "fieldtype": "Tab Break",
+   "label": "Team"
+  },
+  {
+   "description": "Organisers, check-in staff and reviewers only see the events they are on.",
+   "fieldname": "section_break_18",
+   "fieldtype": "Section Break",
+   "label": "Event Team"
+  },
+  {
+   "fieldname": "team",
+   "fieldtype": "Table",
+   "label": "Team",
+   "options": "Hive Event Team Member"
+  },
+  {
+   "fieldname": "tab_break_19",
+   "fieldtype": "Tab Break",
+   "label": "Budget"
+  },
+  {
+   "description": "Compare with the costs recorded as Hive Event Expenses in the Event Profit and Loss report.",
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Budget"
+  },
+  {
+   "fieldname": "budget_lines",
+   "fieldtype": "Table",
+   "label": "Budget",
+   "options": "Hive Event Budget Line"
+  },
+  {
+   "fieldname": "column_break_21",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_budget",
+   "fieldtype": "Currency",
+   "label": "Total Budget",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_22",
+   "fieldtype": "Tab Break",
+   "label": "Badges"
+  },
+  {
+   "fieldname": "section_break_23",
+   "fieldtype": "Section Break",
+   "label": "Badges and Certificates"
+  },
+  {
+   "default": "#4f46e5",
+   "fieldname": "badge_color",
+   "fieldtype": "Color",
+   "label": "Badge Colour"
+  },
+  {
+   "fieldname": "column_break_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificate_signatory",
+   "fieldtype": "Data",
+   "label": "Certificate Signed By"
+  },
+  {
+   "fieldname": "certificate_signatory_title",
+   "fieldtype": "Data",
+   "label": "Signatory's Title"
+  },
+  {
+   "description": "Shown on certificates of attendance. 0 = not shown.",
+   "fieldname": "certificate_hours",
+   "fieldtype": "Float",
+   "label": "Learning Hours (CPD / CPE)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "tab_break_25",
+   "fieldtype": "Tab Break",
+   "label": "Call for Papers"
+  },
+  {
+   "description": "Speakers submit talks at <b>/call-for-papers</b>; reviewers score them and accepted talks become sessions.",
+   "fieldname": "section_break_26",
+   "fieldtype": "Section Break",
+   "label": "Call for Papers"
+  },
+  {
+   "fieldname": "accepting_proposals",
+   "fieldtype": "Check",
+   "label": "Accepting Talk Proposals"
+  },
+  {
+   "depends_on": "accepting_proposals",
+   "fieldname": "proposal_deadline",
+   "fieldtype": "Datetime",
+   "label": "Proposals Close"
+  },
+  {
+   "fieldname": "column_break_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "accepting_proposals",
+   "description": "Shown above the submission form: topics wanted, formats, what speakers get.",
+   "fieldname": "proposal_guidelines",
+   "fieldtype": "Small Text",
+   "label": "Guidelines for Speakers"
+  },
+  {
+   "fieldname": "tab_break_28",
+   "fieldtype": "Tab Break",
+   "label": "Results"
+  },
+  {
+   "description": "Updated automatically.",
+   "fieldname": "section_break_29",
+   "fieldtype": "Section Break",
+   "label": "So Far"
+  },
+  {
+   "fieldname": "tickets_sold",
+   "fieldtype": "Int",
+   "label": "Tickets Sold",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_in_count",
+   "fieldtype": "Int",
+   "label": "Checked In",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_30",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Paid, less refunds.",
+   "fieldname": "ticket_revenue",
+   "fieldtype": "Currency",
+   "label": "Ticket Revenue",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "description": "Confirmed sponsorships.",
+   "fieldname": "sponsorship_revenue",
+   "fieldtype": "Currency",
+   "label": "Sponsorship Revenue",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_31",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_rating",
+   "fieldtype": "Float",
+   "label": "Average Rating",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nps",
+   "fieldtype": "Float",
+   "label": "Net Promoter Score",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "feedback_requested_on",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Feedback Requested On",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "has_web_view": 1,
+ "image_field": "banner_image",
+ "index_web_pages_for_search": 1,
+ "is_published_field": "published",
+ "links": [],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Events",
+ "name": "Hive Event",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Organizer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Check-in Staff",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Reviewer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Finance",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "route": "events",
+ "search_fields": "event_name,starts_on",
+ "show_title_field_in_link": 1,
+ "sort_field": "starts_on",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "event_name",
+ "track_changes": 1
+}

@@ -1,0 +1,192 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:sponsor_name",
+ "creation": "2026-11-19 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sponsor_name",
+  "industry",
+  "website",
+  "column_break_1",
+  "contact_name",
+  "contact_email",
+  "contact_phone",
+  "column_break_2",
+  "logo",
+  "section_break_3",
+  "description",
+  "section_break_4",
+  "users",
+  "section_break_5",
+  "total_sponsored",
+  "column_break_6",
+  "events_count"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "sponsor_name",
+   "fieldtype": "Data",
+   "label": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "industry",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Industry"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Contact Person"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Shown on the event page once a sponsorship is confirmed.",
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "About"
+  },
+  {
+   "description": "Shown on the event page.",
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "About the Company"
+  },
+  {
+   "description": "Website users who scan attendee badges for leads at /exhibitor.",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Booth Staff"
+  },
+  {
+   "fieldname": "users",
+   "fieldtype": "Table",
+   "label": "Booth Staff",
+   "options": "Hive Sponsor User"
+  },
+  {
+   "description": "Updated automatically.",
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Track Record"
+  },
+  {
+   "fieldname": "total_sponsored",
+   "fieldtype": "Currency",
+   "label": "Total Sponsored",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "events_count",
+   "fieldtype": "Int",
+   "label": "Events Sponsored",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "image_field": "logo",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Partners",
+ "name": "Hive Sponsor",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Organizer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Finance",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

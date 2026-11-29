@@ -1,0 +1,36 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="eh-web">
+	<div class="eh-page-head"><h1>{{ _("My Tickets") }}</h1><a class="btn btn-default" href="/events">{{ _("Find Events") }}</a></div>
+	{% if not tickets and not bookings %}
+	<div class="eh-card eh-muted">{{ _("You have no tickets yet.") }} <a href="/events">{{ _("See what's on") }}</a></div>
+	{% endif %}
+
+	{% if tickets %}
+	<h2 class="eh-subhead">{{ _("Tickets") }}</h2>
+	<div class="eh-list">
+		{% for t in tickets %}
+		{% set ev = events[t.event] %}
+		<a class="eh-card eh-list__item {% if ev.past %}eh-list__item--past{% endif %}" href="/booking?ticket={{ t.name }}&key={{ t.access_key }}">
+			<div><div class="eh-list__title">{{ ev.title|e }}</div><div class="eh-muted">{{ ev.when }} · {{ t.type_name|e }} · {{ t.attendee_name|e }}</div></div>
+			<div>{% if t.checked_in %}<span class="eh-pill eh-pill--green">{{ _("Attended") }}</span>{% elif ev.past %}<span class="eh-pill">{{ _("Past") }}</span>{% else %}<span class="eh-pill eh-pill--blue">{{ _("Upcoming") }}</span>{% endif %}</div>
+		</a>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	{% if bookings %}
+	<h2 class="eh-subhead">{{ _("Bookings") }}</h2>
+	<div class="eh-list">
+		{% for b in bookings %}
+		{% set ev = events[b.event] %}
+		<a class="eh-card eh-list__item" href="/booking?ref={{ b.name }}&key={{ b.access_key }}">
+			<div><div class="eh-list__title">{{ b.event_name|e }}</div><div class="eh-muted">{{ b.name }} · {{ ev.when }} · {{ _("{0} ticket(s)").format(b.total_tickets) }} · {{ frappe.format(b.grand_total, {"fieldtype": "Currency", "options": b.currency}) }}</div></div>
+			<div><span class="eh-status eh-status--{{ b.status|lower|replace(' ', '-') }}">{{ _(b.status) }}</span></div>
+		</a>
+		{% endfor %}
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

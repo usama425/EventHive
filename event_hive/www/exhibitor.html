@@ -1,0 +1,129 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="eh-web eh-exhibitor">
+	<div class="eh-page-head"><h1>{{ _("Exhibitor Leads") }}</h1></div>
+	{% if not pairs %}
+	<div class="eh-card eh-muted">{{ _("Your login is not booth staff of a confirmed sponsor. Ask the organisers to add you to your company's sponsor record.") }}</div>
+	{% else %}
+	<div class="eh-card">
+		<select class="form-control eh-pair">{% for p in pairs %}<option value="{{ loop.index0 }}">{{ p.sponsor|e }} · {{ p.event_name|e }} ({{ p.when }})</option>{% endfor %}</select>
+	</div>
+	<div class="eh-card eh-scan">
+		<h3>{{ _("Scan a badge") }}</h3>
+		<div class="eh-scan__row">
+			<input class="form-control input-lg eh-scan__code" autocomplete="off" placeholder="{{ _('Badge code, or use the camera') }}">
+			<button class="btn btn-default eh-scan__camera" hidden>{{ _("Camera") }}</button>
+		</div>
+		<video class="eh-scan__video" playsinline muted hidden></video>
+		<div class="eh-rating">
+			{% for r in ["Hot", "Warm", "Cold"] %}<button type="button" class="btn btn-default {% if r == 'Warm' %}on{% endif %}" data-rating="{{ r }}">{{ _(r) }}</button>{% endfor %}
+		</div>
+		<textarea class="form-control eh-scan__notes" rows="2" placeholder="{{ _('Notes (what they are interested in)') }}"></textarea>
+		<button class="btn btn-primary btn-lg btn-block eh-scan__save">{{ _("Save Lead") }}</button>
+		<div class="eh-scan__result"></div>
+	</div>
+	<div class="eh-card">
+		<div class="eh-page-head"><h3>{{ _("Leads") }} <span class="eh-lead-count eh-muted"></span></h3><a class="btn btn-default btn-sm eh-export" href="#">{{ _("Download CSV") }}</a></div>
+		<div class="eh-leads"></div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const data = {{ page_data | tojson }};
+	if (!data.pairs.length) return;
+	const $root = $(".eh-exhibitor");
+	const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
+	let pair = data.pairs[0];
+	let rating = "Warm";
+
+	function load() {
+		frappe.call({
+			method: "event_hive.portal_api.exhibitor_leads",
+			args: { sponsor: pair.sponsor, event: pair.event },
+			type: "GET",
+			callback: (r) => {
+				const leads = r.message || [];
+				$root.find(".eh-lead-count").text(`(${leads.length})`);
+				$root.find(".eh-leads").html(
+					leads.map((l) => `<div class="eh-lead">
+						<div><b>${esc(l.attendee_name)}</b> <span class="eh-muted">${esc(l.job_title || "")} ${esc(l.company || "")}</span>
+							<div class="eh-small eh-muted">${esc(l.attendee_email || "")}</div>
+							${l.notes ? `<div class="eh-small">${esc(l.notes)}</div>` : ""}</div>
+						<div class="eh-lead__rating eh-rating--${esc(l.rating).toLowerCase()}">${esc(__(l.rating))}</div>
+					</div>`).join("") || `<div class="eh-muted">${__("No leads yet: scan your first badge.")}</div>`
+				);
+			},
+		});
+	}
+
+	function save(code) {
+		if (!code) return;
+		frappe.call({
+			method: "event_hive.portal_api.exhibitor_scan",
+			args: { sponsor: pair.sponsor, event: pair.event, code, rating, notes: $root.find(".eh-scan__notes").val() || null },
+			callback: (r) => {
+				const m = r.message;
+				$root.find(".eh-scan__result").html(`<div class="eh-success">${m.again ? __("Updated") : __("Saved")}: <b>${esc(m.attendee_name)}</b> ${esc(m.company || "")}</div>`);
+				$root.find(".eh-scan__code, .eh-scan__notes").val("");
+				load();
+			},
+		});
+	}
+
+	$root.on("change", ".eh-pair", function () {
+		pair = data.pairs[parseInt($(this).val(), 10)];
+		load();
+	});
+	$root.on("click", "[data-rating]", function () {
+		rating = $(this).data("rating");
+		$root.find("[data-rating]").removeClass("on");
+		$(this).addClass("on");
+	});
+	$root.on("keydown", ".eh-scan__code", (e) => {
+		if (e.key === "Enter") {
+			e.preventDefault();
+			save($(e.currentTarget).val().trim());
+		}
+	});
+	$root.on("click", ".eh-scan__save", () => save($root.find(".eh-scan__code").val().trim()));
+	$root.on("click", ".eh-export", (e) => {
+		e.preventDefault();
+		window.location.href = `/api/method/event_hive.portal_api.exhibitor_export?${new URLSearchParams({ sponsor: pair.sponsor, event: pair.event })}`;
+	});
+
+	// the phone camera, where the browser can read QR codes itself (no extra library)
+	if ("BarcodeDetector" in window && navigator.mediaDevices) {
+		const $video = $root.find(".eh-scan__video");
+		$root.find(".eh-scan__camera").attr("hidden", false).on("click", async () => {
+			const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+			const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+			const video = $video.attr("hidden", false)[0];
+			video.srcObject = stream;
+			await video.play();
+			const stop = () => {
+				stream.getTracks().forEach((t) => t.stop());
+				$video.attr("hidden", true);
+			};
+			const tick = async () => {
+				if (video.hidden) return;
+				const codes = await detector.detect(video).catch(() => []);
+				if (codes.length) {
+					stop();
+					$root.find(".eh-scan__code").val(codes[0].rawValue);
+					save(codes[0].rawValue);
+					return;
+				}
+				requestAnimationFrame(tick);
+			};
+			tick();
+		});
+	}
+	load();
+});
+</script>
+{% endblock %}

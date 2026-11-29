@@ -1,0 +1,55 @@
+{
+ "app": "event_hive",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "calendar",
+   "link_to": "Hive Events",
+   "link_type": "Sidebar",
+   "title": "Events"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ticket",
+   "link_to": "Hive Ticketing",
+   "link_type": "Sidebar",
+   "title": "Ticketing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "mic",
+   "link_to": "Hive Program",
+   "link_type": "Sidebar",
+   "title": "Program"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "handshake",
+   "link_to": "Hive Partners",
+   "link_type": "Sidebar",
+   "title": "Partners"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "settings",
+   "link_to": "Hive Setup",
+   "link_type": "Sidebar",
+   "title": "Setup"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "event_hive",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

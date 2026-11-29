@@ -1,0 +1,406 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-19 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "event",
+  "title",
+  "session_type",
+  "track",
+  "column_break_2",
+  "status",
+  "level",
+  "duration",
+  "submitted_on",
+  "section_break_3",
+  "abstract",
+  "column_break_4",
+  "outline",
+  "takeaways",
+  "section_break_5",
+  "speaker_name",
+  "speaker_email",
+  "speaker_company",
+  "speaker_designation",
+  "column_break_6",
+  "speaker_bio",
+  "speaker",
+  "user",
+  "tab_break_7",
+  "section_break_8",
+  "reviews",
+  "average_score",
+  "weighted_score",
+  "review_count",
+  "column_break_9",
+  "decision_notes",
+  "decided_by",
+  "decided_on",
+  "session"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Proposal"
+  },
+  {
+   "default": "CFP-.YY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CFP-.YY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Event",
+   "options": "Hive Event",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "default": "Talk",
+   "fieldname": "session_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Format",
+   "options": "Talk\nLightning Talk\nWorkshop\nPanel\nKeynote",
+   "reqd": 1
+  },
+  {
+   "fieldname": "track",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Track",
+   "options": "Hive Track"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Submitted",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Submitted\nUnder Review\nAccepted\nWaitlisted\nRejected\nWithdrawn",
+   "read_only": 1
+  },
+  {
+   "default": "All Levels",
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "label": "Level",
+   "options": "All Levels\nBeginner\nIntermediate\nAdvanced"
+  },
+  {
+   "default": "30",
+   "fieldname": "duration",
+   "fieldtype": "Int",
+   "label": "Minutes"
+  },
+  {
+   "default": "now",
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "The Talk"
+  },
+  {
+   "description": "What the audience sees on the agenda if the talk is accepted.",
+   "fieldname": "abstract",
+   "fieldtype": "Long Text",
+   "label": "Abstract",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outline",
+   "fieldtype": "Long Text",
+   "label": "Outline for the Reviewers"
+  },
+  {
+   "fieldname": "takeaways",
+   "fieldtype": "Small Text",
+   "label": "What the Audience Will Learn"
+  },
+  {
+   "description": "Hidden from reviewers when blind review is on (EventHive Settings).",
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Speaker"
+  },
+  {
+   "fieldname": "speaker_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "permlevel": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "speaker_email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "permlevel": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "speaker_company",
+   "fieldtype": "Data",
+   "label": "Company",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "speaker_designation",
+   "fieldtype": "Data",
+   "label": "Job Title",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "speaker_bio",
+   "fieldtype": "Small Text",
+   "label": "Bio",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "speaker",
+   "fieldtype": "Link",
+   "label": "Speaker Record",
+   "no_copy": 1,
+   "options": "Hive Speaker",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Submitted By (Login)",
+   "no_copy": 1,
+   "options": "User",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_7",
+   "fieldtype": "Tab Break",
+   "label": "Reviews"
+  },
+  {
+   "description": "Reviewers add their scores with the Review button. They don't see each other's scores.",
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Reviews"
+  },
+  {
+   "fieldname": "reviews",
+   "fieldtype": "Table",
+   "label": "Reviews",
+   "options": "Hive Proposal Review",
+   "permlevel": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_score",
+   "fieldtype": "Float",
+   "label": "Average Score",
+   "no_copy": 1,
+   "permlevel": 2,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "description": "Average pulled towards the mean of all proposals when there are few reviews, so they rank fairly.",
+   "fieldname": "weighted_score",
+   "fieldtype": "Float",
+   "label": "Weighted Score",
+   "no_copy": 1,
+   "permlevel": 2,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_count",
+   "fieldtype": "Int",
+   "label": "Reviews",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Sent to the speaker with the decision.",
+   "fieldname": "decision_notes",
+   "fieldtype": "Small Text",
+   "label": "Decision Notes",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "decided_by",
+   "fieldtype": "Link",
+   "label": "Decided By",
+   "no_copy": 1,
+   "options": "User",
+   "permlevel": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "decided_on",
+   "fieldtype": "Datetime",
+   "label": "Decided On",
+   "no_copy": 1,
+   "permlevel": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "session",
+   "fieldtype": "Link",
+   "label": "Session",
+   "no_copy": 1,
+   "options": "Hive Session",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Program",
+ "name": "Hive Talk Proposal",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Hive Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Hive Organizer",
+   "write": 1
+  },
+  {
+   "permlevel": 2,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 2,
+   "read": 1,
+   "role": "Hive Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 2,
+   "read": 1,
+   "role": "Hive Organizer",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Organizer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Reviewer",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "event,status,track",
+ "show_title_field_in_link": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

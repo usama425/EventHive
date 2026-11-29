@@ -1,0 +1,250 @@
+{% extends "templates/web.html" %}
+
+{% macro event_box(event, info) %}
+<div class="eh-card eh-eventbox">
+	<div class="eh-eventbox__title"><a href="/{{ event.route }}">{{ event.event_name|e }}</a></div>
+	<div>{{ info.when }}</div>
+	<div class="eh-muted">{% if info.venue %}{{ info.venue|e }}{% if info.city %}, {{ info.city|e }}{% endif %}{% else %}{{ (info.online_platform or _("Online"))|e }}{% endif %}</div>
+</div>
+{% endmacro %}
+
+{% block page_content %}
+<div class="eh-web eh-booking">
+{% if mode == "verify" %}
+	<h1>{{ _("Certificate Check") }}</h1>
+	{% if result %}
+	<div class="eh-card {% if result.attended %}eh-card--ok{% endif %}">
+		{% if result.attended %}
+		<p>{{ _("{0} attended {1} ({2}).").format("<b>" ~ (result.attendee|e) ~ "</b>", "<b>" ~ (result.event|e) ~ "</b>", result.when) }}</p>
+		{% else %}
+		<p>{{ _("This code belongs to a ticket for {0}, but no attendance was recorded.").format(result.event|e) }}</p>
+		{% endif %}
+	</div>
+	{% else %}
+	<div class="eh-card">{{ _("No certificate has the code {0}.").format(code|e) }}</div>
+	{% endif %}
+
+{% elif mode == "ticket" %}
+	<h1>{{ _("Your Ticket") }}</h1>
+	<div class="eh-layout">
+		<main class="eh-main">
+			<div class="eh-card eh-pass {% if not valid %}eh-pass--void{% endif %}">
+				{% if valid %}
+				<div class="eh-pass__qr">{{ qr }}</div>
+				<div class="eh-pass__code">{{ ticket.ticket_code }}</div>
+				{% else %}
+				<div class="eh-pass__void">{{ _("This ticket is not valid.") }}</div>
+				{% endif %}
+				<div class="eh-pass__name">{{ ticket.attendee_name|e }}</div>
+				<div class="eh-muted">{{ type_name|e }}{% if ticket.company %} · {{ ticket.company|e }}{% endif %}</div>
+				{% if ticket.checked_in %}<div class="eh-pill eh-pill--green">{{ _("Checked in") }}</div>{% endif %}
+			</div>
+			{% if online_url %}<div class="eh-card"><b>{{ _("Joining link") }}:</b> <a href="{{ online_url }}" target="_blank" rel="noopener">{{ online_url|e }}</a></div>{% endif %}
+
+			{% if agenda %}
+			<section class="eh-card">
+				<h3>{{ _("Agenda") }}</h3>
+				{% for day in agenda %}
+				<div class="eh-subhead">{{ day.label }}</div>
+				{% for s in day.sessions %}
+				<div class="eh-session eh-session--compact" style="border-left-color: {{ s.color }}">
+					<div class="eh-session__time">{{ s.time }}</div>
+					<div class="eh-session__body">
+						<div class="eh-session__title">{{ s.title|e }}</div>
+						<div class="eh-session__meta">{% if s.room_name %}<span>{{ s.room_name|e }}</span>{% endif %}{% for sp in s.speakers %}<span>{{ sp.speaker_name|e }}</span>{% endfor %}</div>
+						{% if s.bookable %}
+						<div class="eh-seat">
+							{% if s.my_status == "Booked" or s.my_status == "Attended" %}<span class="eh-pill eh-pill--green">{{ _("Seat booked") }}</span> <a href="#" data-cancel-seat="{{ s.name }}">{{ _("Cancel seat") }}</a>
+							{% elif s.my_status == "Waitlisted" %}<span class="eh-pill">{{ _("On the waitlist") }}</span> <a href="#" data-cancel-seat="{{ s.name }}">{{ _("Leave the waitlist") }}</a>
+							{% else %}<button class="btn btn-xs btn-primary" data-book-seat="{{ s.name }}">{% if s.seats_left == 0 %}{{ _("Join the waitlist") }}{% else %}{{ _("Book a seat") }}{% endif %}</button>{% if s.seats_left %} <span class="eh-muted eh-small">{{ _("{0} left").format(s.seats_left) }}</span>{% endif %}{% endif %}
+						</div>
+						{% endif %}
+						{% if s.slides_url or s.recording_url %}<div class="eh-small">{% if s.slides_url %}<a href="{{ s.slides_url }}" target="_blank" rel="noopener">{{ _("Slides") }}</a>{% endif %} {% if s.recording_url %}<a href="{{ s.recording_url }}" target="_blank" rel="noopener">{{ _("Recording") }}</a>{% endif %}</div>{% endif %}
+					</div>
+				</div>
+				{% endfor %}
+				{% endfor %}
+			</section>
+			{% endif %}
+
+			{% if feedback_open %}
+			<section class="eh-card" id="feedback">
+				<h3>{{ _("How was it?") }}</h3>
+				<form class="eh-form eh-feedback">
+					<div class="eh-field"><label>{{ _("Overall") }}</label>
+						<div class="eh-stars" data-name="overall">{% for i in range(1, 6) %}<button type="button" data-value="{{ i }}">★</button>{% endfor %}</div></div>
+					<div class="eh-field"><label>{{ _("How likely are you to recommend this event to a friend or colleague? (0-10)") }}</label>
+						<div class="eh-scale" data-name="recommend">{% for i in range(0, 11) %}<button type="button" data-value="{{ i }}">{{ i }}</button>{% endfor %}</div></div>
+					<div class="eh-field"><label>{{ _("What worked well?") }}</label><textarea class="form-control" name="liked" rows="2"></textarea></div>
+					<div class="eh-field"><label>{{ _("What could be better?") }}</label><textarea class="form-control" name="improve" rows="2"></textarea></div>
+					{% if agenda %}
+					<details><summary>{{ _("Rate the sessions you went to (optional)") }}</summary>
+						{% for day in agenda %}{% for s in day.sessions %}
+						<div class="eh-rate-row"><span>{{ s.title|e }}</span><select class="form-control input-sm" data-session="{{ s.name }}"><option value=""></option>{% for i in range(5, 0, -1) %}<option value="{{ i }}">{{ "★" * i }}</option>{% endfor %}</select></div>
+						{% endfor %}{% endfor %}
+					</details>
+					{% endif %}
+					<button class="btn btn-primary" type="submit">{{ _("Send Feedback") }}</button>
+				</form>
+			</section>
+			{% elif feedback_done %}
+			<div class="eh-card eh-muted">{{ _("Thank you for your feedback!") }}</div>
+			{% endif %}
+		</main>
+		<aside class="eh-side">
+			{{ event_box(event, info) }}
+			<div class="eh-card eh-actions">
+				{% if valid %}
+				<a class="btn btn-default btn-block" href="/api/method/event_hive.portal_api.download_tickets?ticket={{ ticket.name }}&key={{ key }}">{{ _("Download Ticket (PDF)") }}</a>
+				<a class="btn btn-default btn-block" href="/api/method/event_hive.portal_api.calendar?ticket={{ ticket.name }}&key={{ key }}">{{ _("Add to Calendar") }}</a>
+				{% endif %}
+				{% if certificate %}<a class="btn btn-primary btn-block" href="/api/method/event_hive.portal_api.download_certificate?ticket={{ ticket.name }}&key={{ key }}">{{ _("Certificate of Attendance") }}</a>{% endif %}
+				{% if can_transfer %}<button class="btn btn-default btn-block eh-transfer-open" data-ticket="{{ ticket.name }}">{{ _("Pass the Ticket On") }}</button>{% endif %}
+			</div>
+		</aside>
+	</div>
+
+{% else %}
+	<h1>{{ _("Booking {0}").format(doc.name) }}</h1>
+	<div class="eh-status eh-status--{{ doc.status|lower|replace(' ', '-') }}">{{ _(doc.status) }}</div>
+	<div class="eh-layout">
+		<main class="eh-main">
+			{% if doc.status == "Pending Payment" %}
+			<div class="eh-card eh-card--notice">
+				<h3>{{ _("Payment needed: {0}").format(frappe.format(doc.outstanding_amount, {"fieldtype": "Currency", "options": currency})) }}</h3>
+				{% if doc.hold_until %}<p>{{ _("Your tickets are held until {0}. After that they go back on sale.").format(frappe.format(doc.hold_until, "Datetime")) }}</p>{% endif %}
+				{% if pay_online %}<button class="btn btn-primary btn-lg eh-pay">{{ _("Pay Now") }}</button>{% endif %}
+				{% if instructions %}<div class="eh-pre eh-muted">{{ instructions|e }}</div><p class="eh-small">{{ _("Quote {0} as the payment reference.").format(doc.name) }}</p>{% endif %}
+			</div>
+			{% elif doc.status == "Pending Approval" %}
+			<div class="eh-card eh-card--notice">{{ _("Thank you! The organisers review bookings for these tickets. We'll email you as soon as yours is approved, with a link to pay.") }}</div>
+			{% elif doc.status == "Cancelled" %}
+			<div class="eh-card">{{ _("This booking was cancelled.") }}{% if doc.refund_due %} {{ _("A refund of {0} is on its way.").format(frappe.format(doc.refund_due, {"fieldtype": "Currency", "options": currency})) }}{% endif %}</div>
+			{% elif doc.status == "Expired" %}
+			<div class="eh-card">{{ _("This reservation expired before it was paid.") }} <a href="/{{ event.route }}">{{ _("Book again") }}</a></div>
+			{% endif %}
+			{% if online_url %}<div class="eh-card"><b>{{ _("Joining link") }}:</b> <a href="{{ online_url }}" target="_blank" rel="noopener">{{ online_url|e }}</a></div>{% endif %}
+
+			{% for t in tickets %}
+			<div class="eh-card eh-ticket-card {% if t.status != 'Valid' %}eh-ticket-card--void{% endif %}">
+				<div class="eh-ticket-card__info">
+					<div class="eh-ticket-card__name">{{ t.attendee_name|e }}</div>
+					<div class="eh-muted">{{ t.type_name|e }}{% if t.company %} · {{ t.company|e }}{% endif %}</div>
+					<div class="eh-small">{{ t.ticket_code }}{% if t.status != "Valid" %} · {{ _("Cancelled") }}{% elif t.checked_in %} · {{ _("Checked in") }}{% endif %}</div>
+					{% if t.status == "Valid" %}
+					<div class="eh-ticket-card__links">
+						<a href="/booking?ticket={{ t.name }}&key={{ t.access_key }}">{{ _("Open ticket and agenda") }}</a>
+						{% if can_transfer and not t.checked_in %}<a href="#" class="eh-transfer-open" data-ticket="{{ t.name }}">{{ _("Pass on") }}</a>{% endif %}
+					</div>
+					{% endif %}
+				</div>
+				{% if t.qr %}<div class="eh-ticket-card__qr">{{ t.qr }}</div>{% endif %}
+			</div>
+			{% endfor %}
+		</main>
+		<aside class="eh-side">
+			{{ event_box(event, info) }}
+			<div class="eh-card">
+				<table class="eh-summary__table">
+					<tr><td>{{ _("Tickets") }}</td><td class="text-right">{{ doc.total_tickets }}</td></tr>
+					{% if doc.discount_amount %}<tr><td>{{ _("Discount") }}</td><td class="text-right">-{{ frappe.format(doc.discount_amount, {"fieldtype": "Currency", "options": currency}) }}</td></tr>{% endif %}
+					{% if doc.tax_amount %}<tr><td>{{ _("Tax") }}</td><td class="text-right">{{ frappe.format(doc.tax_amount, {"fieldtype": "Currency", "options": currency}) }}</td></tr>{% endif %}
+					<tr class="eh-summary__grand"><td>{{ _("Total") }}</td><td class="text-right">{{ frappe.format(doc.grand_total, {"fieldtype": "Currency", "options": currency}) }}</td></tr>
+					{% if doc.paid_amount %}<tr><td>{{ _("Paid") }}</td><td class="text-right">{{ frappe.format(doc.paid_amount, {"fieldtype": "Currency", "options": currency}) }}</td></tr>{% endif %}
+				</table>
+			</div>
+			<div class="eh-card eh-actions">
+				{% if doc.status == "Confirmed" %}
+				<a class="btn btn-default btn-block" href="/api/method/event_hive.portal_api.download_tickets?ref={{ doc.name }}&key={{ key }}">{{ _("Download Tickets (PDF)") }}</a>
+				<a class="btn btn-default btn-block" href="/api/method/event_hive.portal_api.calendar?ref={{ doc.name }}&key={{ key }}">{{ _("Add to Calendar") }}</a>
+				{% endif %}
+				{% if can_cancel %}
+				<button class="btn btn-default btn-block eh-cancel">{{ _("Cancel Booking") }}</button>
+				<div class="eh-small eh-muted">{% if refund_amount %}{{ _("Cancel now and get {0} back ({1}%).").format(frappe.format(refund_amount, {"fieldtype": "Currency", "options": currency}), refund_percent|int) }}{% elif doc.paid_amount %}{{ _("Under the refund policy, cancelling now gives no refund.") }}{% endif %}</div>
+				{% endif %}
+			</div>
+		</aside>
+	</div>
+{% endif %}
+</div>
+
+<div class="eh-modal" hidden>
+	<form class="eh-card eh-form eh-transfer">
+		<h3>{{ _("Pass the ticket on") }}</h3>
+		<p class="eh-muted eh-small">{{ _("The ticket gets a new code and is emailed to the new attendee. The old QR code stops working.") }}</p>
+		<input class="form-control" name="full_name" placeholder="{{ _('Name') }}" required>
+		<input class="form-control" name="email" type="email" placeholder="{{ _('Email') }}" required>
+		<input class="form-control" name="company" placeholder="{{ _('Company') }}">
+		<input class="form-control" name="job_title" placeholder="{{ _('Job title') }}">
+		<div class="eh-modal__buttons"><button class="btn btn-default eh-modal__close" type="button">{{ _("Back") }}</button><button class="btn btn-primary" type="submit">{{ _("Pass On") }}</button></div>
+	</form>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const data = {{ page_data | tojson }};
+	const $root = $(".eh-booking");
+	const call = (method, args, done) =>
+		frappe.call({ method: `event_hive.portal_api.${method}`, args: Object.assign({ key: data.key }, args), freeze: true, callback: (r) => done(r.message || {}) });
+
+	$root.on("click", ".eh-pay", () => call("pay", { ref: data.ref }, (m) => (window.location.href = m.redirect)));
+	$root.on("click", ".eh-cancel", () => {
+		frappe.confirm(__("Cancel this booking? Your tickets will be released."), () =>
+			call("cancel_booking", { ref: data.ref }, () => window.location.reload())
+		);
+	});
+
+	let transfer_ticket = null;
+	const $modal = $(".eh-modal");
+	$root.on("click", ".eh-transfer-open", function (e) {
+		e.preventDefault();
+		transfer_ticket = $(this).data("ticket");
+		$modal.attr("hidden", false);
+	});
+	$modal.on("click", ".eh-modal__close", () => $modal.attr("hidden", true));
+	$modal.on("submit", ".eh-transfer", function (e) {
+		e.preventDefault();
+		const form = Object.fromEntries(new FormData(this).entries());
+		call("transfer_ticket", Object.assign({ ticket: transfer_ticket }, form), (m) => {
+			frappe.msgprint(__("Done: the ticket is on its way to {0}.", [frappe.utils.escape_html(form.email)]));
+			setTimeout(() => (window.location.href = m.redirect), 1500);
+		});
+	});
+
+	$root.on("click", "[data-book-seat]", function (e) {
+		e.preventDefault();
+		call("book_seat", { ticket: data.ticket, session: $(this).data("book-seat") }, (m) => {
+			frappe.msgprint(m.status === "Booked" ? __("Your seat is booked.") : __("The session is full: you're on its waitlist and move up if someone cancels."));
+			setTimeout(() => window.location.reload(), 1200);
+		});
+	});
+	$root.on("click", "[data-cancel-seat]", function (e) {
+		e.preventDefault();
+		call("cancel_seat", { ticket: data.ticket, session: $(this).data("cancel-seat") }, () => window.location.reload());
+	});
+
+	const picked = {};
+	$root.on("click", ".eh-stars button, .eh-scale button", function () {
+		const $group = $(this).parent();
+		picked[$group.data("name")] = $(this).data("value");
+		$group.find("button").removeClass("on");
+		if ($group.hasClass("eh-stars")) $group.find("button").filter((i, el) => $(el).data("value") <= picked.overall).addClass("on");
+		else $(this).addClass("on");
+	});
+	$root.on("submit", ".eh-feedback", function (e) {
+		e.preventDefault();
+		if (!picked.overall || picked.recommend === undefined) {
+			frappe.msgprint(__("Please give the event a star rating and a 0-10 score."));
+			return;
+		}
+		const sessions = $(this).find("[data-session]").map(function () {
+			return $(this).val() ? { session: $(this).data("session"), rating: parseInt($(this).val(), 10) } : null;
+		}).get();
+		const payload = { overall: picked.overall, recommend: picked.recommend, liked: $(this).find("[name=liked]").val(), improve: $(this).find("[name=improve]").val(), sessions };
+		call("submit_feedback", { ticket: data.ticket, data: JSON.stringify(payload) }, () => $(this).replaceWith(`<p class="eh-success">${__("Thank you for your feedback!")}</p>`));
+	});
+});
+</script>
+{% endblock %}

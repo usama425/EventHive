@@ -1,0 +1,510 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-19 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "organisation_name",
+  "logo",
+  "default_currency",
+  "column_break_3",
+  "email",
+  "phone",
+  "website",
+  "column_break_4",
+  "address",
+  "tab_break_5",
+  "section_break_6",
+  "hold_minutes",
+  "max_tickets_per_order",
+  "column_break_7",
+  "tax_rate",
+  "tax_label",
+  "prices_include_tax",
+  "section_break_8",
+  "allow_offline_payment",
+  "offline_payment_days",
+  "column_break_9",
+  "offline_payment_instructions",
+  "section_break_10",
+  "enable_online_payment",
+  "payment_gateway",
+  "tab_break_11",
+  "section_break_12",
+  "ticket_prefix",
+  "allow_ticket_transfer",
+  "transfer_cutoff_hours",
+  "column_break_13",
+  "refund_fee",
+  "default_full_refund_days",
+  "default_partial_refund_days",
+  "default_partial_refund_percent",
+  "tab_break_14",
+  "section_break_15",
+  "allow_reentry",
+  "checkin_opens_minutes",
+  "column_break_16",
+  "print_badge_on_check_in",
+  "badge_size",
+  "show_company_on_badge",
+  "tab_break_17",
+  "section_break_18",
+  "reminder_days",
+  "send_feedback_request",
+  "feedback_delay_hours",
+  "column_break_19",
+  "send_certificates",
+  "waitlist_offer_hours",
+  "tab_break_20",
+  "section_break_21",
+  "blind_review",
+  "min_reviews",
+  "tab_break_22",
+  "section_break_23",
+  "events_page_title",
+  "show_past_events",
+  "column_break_24",
+  "terms_url",
+  "consent_text",
+  "marketing_opt_in_label"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Organisation"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Organiser"
+  },
+  {
+   "default": "EventHive Events",
+   "description": "Shown on tickets, badges, invoices, emails and the event pages.",
+   "fieldname": "organisation_name",
+   "fieldtype": "Data",
+   "label": "Organiser Name"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "description": "New events start with this currency. Empty = the site's default currency.",
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "label": "Default Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "tab_break_5",
+   "fieldtype": "Tab Break",
+   "label": "Checkout"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Orders"
+  },
+  {
+   "default": "20",
+   "description": "Tickets in an order that is being paid online are kept aside this long. Then they go back on sale.",
+   "fieldname": "hold_minutes",
+   "fieldtype": "Int",
+   "label": "Hold Unpaid Tickets For (Minutes)"
+  },
+  {
+   "default": "10",
+   "fieldname": "max_tickets_per_order",
+   "fieldtype": "Int",
+   "label": "Most Tickets in One Order"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "VAT / GST / sales tax on tickets and sponsorships. 0 = no tax.",
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate (%)"
+  },
+  {
+   "default": "Tax",
+   "fieldname": "tax_label",
+   "fieldtype": "Data",
+   "label": "Tax Name"
+  },
+  {
+   "fieldname": "prices_include_tax",
+   "fieldtype": "Check",
+   "label": "Ticket Prices Include Tax"
+  },
+  {
+   "description": "Buyers can reserve tickets and pay by bank transfer. The order is confirmed once the payment is recorded.",
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Pay Later"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_offline_payment",
+   "fieldtype": "Check",
+   "label": "Allow Payment by Bank Transfer"
+  },
+  {
+   "default": "3",
+   "fieldname": "offline_payment_days",
+   "fieldtype": "Int",
+   "label": "Bank Transfer Orders Expire After (Days)"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Please transfer the amount to our bank account and quote your order number as the reference.",
+   "description": "Shown after checkout and in the order email: bank name, account number, IBAN / SWIFT.",
+   "fieldname": "offline_payment_instructions",
+   "fieldtype": "Small Text",
+   "label": "Bank Transfer Instructions"
+  },
+  {
+   "description": "Needs the Frappe <b>Payments</b> app with a payment gateway (Stripe, Razorpay, PayPal, Braintree...) set up. Without it, online payment is simply not offered.",
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Online Payments"
+  },
+  {
+   "fieldname": "enable_online_payment",
+   "fieldtype": "Check",
+   "label": "Take Payments Online"
+  },
+  {
+   "depends_on": "enable_online_payment",
+   "description": "The name of the Payment Gateway record, e.g. <code>Stripe-Main</code> or <code>Razorpay</code>.",
+   "fieldname": "payment_gateway",
+   "fieldtype": "Data",
+   "label": "Payment Gateway"
+  },
+  {
+   "fieldname": "tab_break_11",
+   "fieldtype": "Tab Break",
+   "label": "Tickets"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Tickets"
+  },
+  {
+   "default": "EH",
+   "description": "Ticket codes look like EH-7KQ2-M9XD. The last character is a check digit, so a mistyped code is caught at the door.",
+   "fieldname": "ticket_prefix",
+   "fieldtype": "Data",
+   "label": "Ticket Code Prefix"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_ticket_transfer",
+   "fieldtype": "Check",
+   "label": "Attendees Can Pass a Ticket On to Someone Else"
+  },
+  {
+   "default": "24",
+   "depends_on": "allow_ticket_transfer",
+   "fieldname": "transfer_cutoff_hours",
+   "fieldtype": "Int",
+   "label": "Until (Hours Before the Event)"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "refund_fee",
+   "fieldtype": "Currency",
+   "label": "Processing Fee Kept on Each Refunded Ticket"
+  },
+  {
+   "default": "14",
+   "description": "New events start with this refund policy.",
+   "fieldname": "default_full_refund_days",
+   "fieldtype": "Int",
+   "label": "Full Refund Until (Days Before)"
+  },
+  {
+   "default": "3",
+   "fieldname": "default_partial_refund_days",
+   "fieldtype": "Int",
+   "label": "Partial Refund Until (Days Before)"
+  },
+  {
+   "default": "50",
+   "fieldname": "default_partial_refund_percent",
+   "fieldtype": "Percent",
+   "label": "Partial Refund (%)"
+  },
+  {
+   "fieldname": "tab_break_14",
+   "fieldtype": "Tab Break",
+   "label": "Check-in"
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "At the Door"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_reentry",
+   "fieldtype": "Check",
+   "label": "A Ticket Can Be Scanned Again the Same Day (Re-entry)"
+  },
+  {
+   "default": "120",
+   "fieldname": "checkin_opens_minutes",
+   "fieldtype": "Int",
+   "label": "Check-in Opens (Minutes Before the Start)"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "For events that print badges on demand instead of in advance.",
+   "fieldname": "print_badge_on_check_in",
+   "fieldtype": "Check",
+   "label": "Offer to Print the Badge at Check-in"
+  },
+  {
+   "default": "A6",
+   "fieldname": "badge_size",
+   "fieldtype": "Select",
+   "label": "Badge Size",
+   "options": "A6\n4 x 3 in\n4 x 6 in"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_company_on_badge",
+   "fieldtype": "Check",
+   "label": "Show the Company on Badges"
+  },
+  {
+   "fieldname": "tab_break_17",
+   "fieldtype": "Tab Break",
+   "label": "Communication"
+  },
+  {
+   "fieldname": "section_break_18",
+   "fieldtype": "Section Break",
+   "label": "Emails to Attendees"
+  },
+  {
+   "default": "7,1",
+   "description": "Comma-separated. Empty = no reminders.",
+   "fieldname": "reminder_days",
+   "fieldtype": "Data",
+   "label": "Remind Attendees (Days Before)"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_feedback_request",
+   "fieldtype": "Check",
+   "label": "Ask for Feedback After the Event"
+  },
+  {
+   "default": "2",
+   "depends_on": "send_feedback_request",
+   "fieldname": "feedback_delay_hours",
+   "fieldtype": "Int",
+   "label": "Hours After the End"
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_certificates",
+   "fieldtype": "Check",
+   "label": "Email Certificates of Attendance (Checked-in Attendees)"
+  },
+  {
+   "default": "24",
+   "fieldname": "waitlist_offer_hours",
+   "fieldtype": "Int",
+   "label": "Waitlist Offers Stay Open (Hours)"
+  },
+  {
+   "fieldname": "tab_break_20",
+   "fieldtype": "Tab Break",
+   "label": "Call for Papers"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Reviews"
+  },
+  {
+   "default": "1",
+   "fieldname": "blind_review",
+   "fieldtype": "Check",
+   "label": "Blind Review: Reviewers Don't See Who Submitted a Proposal"
+  },
+  {
+   "default": "2",
+   "description": "Also used to weigh scores: proposals with few reviews are pulled towards the average.",
+   "fieldname": "min_reviews",
+   "fieldtype": "Int",
+   "label": "Reviews Needed Before a Decision"
+  },
+  {
+   "fieldname": "tab_break_22",
+   "fieldtype": "Tab Break",
+   "label": "Website"
+  },
+  {
+   "description": "Published events are listed at <b>/events</b>.",
+   "fieldname": "section_break_23",
+   "fieldtype": "Section Break",
+   "label": "Event Pages"
+  },
+  {
+   "default": "Upcoming Events",
+   "fieldname": "events_page_title",
+   "fieldtype": "Data",
+   "label": "Title of the Events Page"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_past_events",
+   "fieldtype": "Check",
+   "label": "List Past Events Too"
+  },
+  {
+   "fieldname": "column_break_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "terms_url",
+   "fieldtype": "Data",
+   "label": "Terms and Conditions Page",
+   "options": "URL"
+  },
+  {
+   "default": "I agree to the terms and conditions, and that my name, company and job title are printed on my badge.",
+   "description": "The buyer must tick this to book.",
+   "fieldname": "consent_text",
+   "fieldtype": "Small Text",
+   "label": "Consent at Checkout"
+  },
+  {
+   "default": "Keep me posted about future events",
+   "fieldname": "marketing_opt_in_label",
+   "fieldtype": "Data",
+   "label": "Marketing Opt-in Label"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Setup",
+ "name": "EventHive Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Organizer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Finance",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

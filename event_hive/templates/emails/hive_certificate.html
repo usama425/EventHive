@@ -1,0 +1,4 @@
+<p>{{ _("Hello {0},").format(ticket.attendee_name|e) }}</p>
+<p>{{ _("Thank you for attending {0}. Your certificate of attendance is attached.").format("<b>" ~ (event.title|e) ~ "</b>") }}</p>
+<p>{{ _("You can download it again at any time from your ticket page.") }} <a href="{{ link }}">{{ _("Open your ticket") }}</a></p>
+<p>{{ org.name|e }}</p>

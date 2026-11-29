@@ -1,0 +1,35 @@
+{#- A hero block for Frappe's Web Page builder: one event with a countdown and a button to its page. -#}
+{%- if event -%}
+{%- set ev = hive_event(event) -%}
+<section class="eh-web eh-featured" {% if ev.banner %}style="background-image: linear-gradient(rgba(17, 24, 39, .55), rgba(17, 24, 39, .8)), url('{{ ev.banner }}')"{% endif %}>
+	<div class="eh-featured__inner">
+		<div class="eh-featured__when">{{ ev.when }}{% if ev.venue %} · {{ ev.venue|e }}{% elif ev.online %} · {{ _("Online") }}{% endif %}</div>
+		<h2 class="eh-featured__title">{{ (heading or ev.title)|e }}</h2>
+		{%- if show_countdown -%}
+		<div class="eh-countdown" data-start="{{ ev.starts_on }}">
+			<div><b data-part="d">0</b><span>{{ _("days") }}</span></div>
+			<div><b data-part="h">0</b><span>{{ _("hours") }}</span></div>
+			<div><b data-part="m">0</b><span>{{ _("minutes") }}</span></div>
+		</div>
+		{%- endif -%}
+		{%- if ev.page -%}<a class="btn btn-primary btn-lg" href="{{ ev.page }}">{{ button_label or _("Get Your Ticket") }}</a>{%- endif -%}
+	</div>
+</section>
+<script>
+(function () {
+	document.querySelectorAll(".eh-countdown").forEach((box) => {
+		const start = new Date(box.dataset.start.replace(" ", "T"));
+		const tick = () => {
+			const left = Math.max(0, start - new Date());
+			const parts = { d: Math.floor(left / 864e5), h: Math.floor((left % 864e5) / 36e5), m: Math.floor((left % 36e5) / 6e4) };
+			Object.entries(parts).forEach(([k, v]) => {
+				const el = box.querySelector(`[data-part="${k}"]`);
+				if (el) el.textContent = v;
+			});
+		};
+		tick();
+		setInterval(tick, 30000);
+	});
+})();
+</script>
+{%- endif -%}

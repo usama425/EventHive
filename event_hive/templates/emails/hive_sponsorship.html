@@ -1,0 +1,9 @@
+<p>{{ _("Hello {0},").format((doc.contact_name or doc.sponsor)|e) }}</p>
+<p>{{ _("Thank you for sponsoring {0}! Your sponsorship {1} is confirmed and the invoice is attached.").format("<b>" ~ (event.title|e) ~ "</b>", doc.name) }}</p>
+{% if doc.benefits %}
+<p>{{ _("What's included") }}:</p>
+<ul>{% for b in doc.benefits %}<li>{{ b.benefit|e }}{% if b.quantity and b.quantity > 1 %} × {{ b.quantity }}{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+{% if passes_link %}<p>{{ _("Your free passes are ready. Pass each one on to a colleague so it carries their name:") }} <a href="{{ passes_link }}">{{ _("Manage your passes") }}</a></p>{% endif %}
+{% if has_staff %}<p>{{ _("Your booth staff can collect leads by scanning attendee badges at {0}.").format('<a href="' ~ exhibitor_link ~ '">' ~ exhibitor_link ~ '</a>') }}</p>{% endif %}
+<p>{{ org.name|e }}</p>

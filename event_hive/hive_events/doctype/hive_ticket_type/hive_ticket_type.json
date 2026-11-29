@@ -1,0 +1,313 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-19 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "event",
+  "ticket_name",
+  "ticket_class",
+  "price",
+  "currency",
+  "column_break_1",
+  "quantity",
+  "sold",
+  "held",
+  "column_break_2",
+  "sales_start",
+  "sales_end",
+  "min_per_order",
+  "max_per_order",
+  "section_break_3",
+  "visibility",
+  "requires_approval",
+  "is_active",
+  "column_break_4",
+  "includes_workshops",
+  "sort_order",
+  "section_break_5",
+  "valid_days",
+  "section_break_6",
+  "badge_label",
+  "column_break_7",
+  "badge_color",
+  "section_break_8",
+  "description"
+ ],
+ "fields": [
+  {
+   "default": "TT-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "TT-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Event",
+   "options": "Hive Event",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "bold": 1,
+   "description": "E.g. Early Bird, Standard, VIP, Student.",
+   "fieldname": "ticket_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Ticket",
+   "reqd": 1
+  },
+  {
+   "default": "Paid",
+   "description": "Complimentary tickets are never sold: organisers issue them to speakers, sponsors and staff.",
+   "fieldname": "ticket_class",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Kind",
+   "options": "Paid\nFree\nComplimentary",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.ticket_class == 'Paid'",
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price",
+   "options": "currency"
+  },
+  {
+   "fetch_from": "event.currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "0 = no limit of its own (the event's capacity still applies).",
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Tickets Available"
+  },
+  {
+   "fieldname": "sold",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Sold",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "In orders waiting for payment or approval.",
+   "fieldname": "held",
+   "fieldtype": "Int",
+   "label": "Held",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_start",
+   "fieldtype": "Datetime",
+   "label": "On Sale From"
+  },
+  {
+   "fieldname": "sales_end",
+   "fieldtype": "Datetime",
+   "label": "On Sale Until"
+  },
+  {
+   "default": "1",
+   "fieldname": "min_per_order",
+   "fieldtype": "Int",
+   "label": "Least per Order"
+  },
+  {
+   "default": "10",
+   "fieldname": "max_per_order",
+   "fieldtype": "Int",
+   "label": "Most per Order"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Who Can Buy"
+  },
+  {
+   "default": "Public",
+   "description": "Hidden tickets appear on the event page only after a matching access code is entered.",
+   "fieldname": "visibility",
+   "fieldtype": "Select",
+   "label": "Visibility",
+   "options": "Public\nHidden\nOrganisers Only",
+   "reqd": 1
+  },
+  {
+   "description": "E.g. student tickets, checked before payment.",
+   "fieldname": "requires_approval",
+   "fieldtype": "Check",
+   "label": "Organisers Approve Each Booking"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "includes_workshops",
+   "fieldtype": "Check",
+   "label": "Holders Can Book Workshop Seats"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Order on the Event Page"
+  },
+  {
+   "description": "For day passes of a multi-day event. Empty = every day.",
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Valid On"
+  },
+  {
+   "fieldname": "valid_days",
+   "fieldtype": "Table",
+   "label": "Days",
+   "options": "Hive Ticket Type Day"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Badge"
+  },
+  {
+   "description": "Printed on the badge band, e.g. VIP, SPEAKER, STAFF. Empty = the ticket name.",
+   "fieldname": "badge_label",
+   "fieldtype": "Data",
+   "label": "Badge Label"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Empty = the event's badge colour.",
+   "fieldname": "badge_color",
+   "fieldtype": "Color",
+   "label": "Badge Band Colour"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Shown on the event page.",
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What's Included"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Events",
+ "name": "Hive Ticket Type",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Organizer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Check-in Staff",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Finance",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "event,ticket_class",
+ "show_title_field_in_link": 1,
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "ticket_name",
+ "track_changes": 1
+}

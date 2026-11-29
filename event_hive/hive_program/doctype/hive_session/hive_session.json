@@ -1,0 +1,350 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-19 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "event",
+  "title",
+  "session_type",
+  "track",
+  "level",
+  "column_break_2",
+  "status",
+  "session_date",
+  "start_time",
+  "end_time",
+  "duration",
+  "room",
+  "column_break_3",
+  "published",
+  "requires_booking",
+  "capacity",
+  "booked",
+  "checked_in",
+  "starts_at",
+  "ends_at",
+  "section_break_4",
+  "speakers",
+  "section_break_5",
+  "description",
+  "tab_break_6",
+  "section_break_7",
+  "slides_url",
+  "recording_url",
+  "column_break_8",
+  "average_rating",
+  "ratings",
+  "proposal"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Session"
+  },
+  {
+   "default": "SES-.YY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "SES-.YY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Event",
+   "options": "Hive Event",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "default": "Talk",
+   "fieldname": "session_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Keynote\nTalk\nPanel\nWorkshop\nLightning Talk\nFireside Chat\nBreak\nLunch\nNetworking\nRegistration\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "track",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Track",
+   "options": "Hive Track"
+  },
+  {
+   "default": "All Levels",
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "label": "Level",
+   "options": "All Levels\nBeginner\nIntermediate\nAdvanced"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nScheduled\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "session_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "label": "Starts"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "label": "Ends"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Int",
+   "label": "Minutes",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Room",
+   "options": "Hive Room"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "On the Public Agenda"
+  },
+  {
+   "description": "For workshops and other sessions with limited seats.",
+   "fieldname": "requires_booking",
+   "fieldtype": "Check",
+   "label": "Attendees Book a Seat"
+  },
+  {
+   "description": "0 = the room's seats.",
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Seats"
+  },
+  {
+   "fieldname": "booked",
+   "fieldtype": "Int",
+   "label": "Seats Booked",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_in",
+   "fieldtype": "Int",
+   "label": "Checked In",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "starts_at",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Starts At",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ends_at",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Ends At",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Speakers"
+  },
+  {
+   "fieldname": "speakers",
+   "fieldtype": "Table",
+   "label": "Speakers",
+   "options": "Hive Session Speaker"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "About"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "tab_break_6",
+   "fieldtype": "Tab Break",
+   "label": "After the Session"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Materials"
+  },
+  {
+   "fieldname": "slides_url",
+   "fieldtype": "Data",
+   "label": "Slides",
+   "options": "URL"
+  },
+  {
+   "fieldname": "recording_url",
+   "fieldtype": "Data",
+   "label": "Recording",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_rating",
+   "fieldtype": "Float",
+   "label": "Average Rating",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ratings",
+   "fieldtype": "Int",
+   "label": "Ratings",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "proposal",
+   "fieldtype": "Link",
+   "label": "From Proposal",
+   "no_copy": 1,
+   "options": "Hive Talk Proposal",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Program",
+ "name": "Hive Session",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Organizer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Reviewer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hive Check-in Staff",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "event,session_date,room",
+ "show_title_field_in_link": 1,
+ "sort_field": "starts_at",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

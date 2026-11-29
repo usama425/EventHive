@@ -1,0 +1,592 @@
+{
+ "charts": [
+  {
+   "chart_name": "Hive Tickets Sold",
+   "label": "Hive Tickets Sold"
+  },
+  {
+   "chart_name": "Hive Bookings by Source",
+   "label": "Hive Bookings by Source"
+  },
+  {
+   "chart_name": "Hive Money In",
+   "label": "Hive Money In"
+  },
+  {
+   "chart_name": "Hive Proposals by Status",
+   "label": "Hive Proposals by Status"
+  }
+ ],
+ "content": "[{\"id\": \"ehw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>At a Glance</b></span>\", \"col\": 12}}, {\"id\": \"ehw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hive Tickets Sold This Month\", \"col\": 3}}, {\"id\": \"ehw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hive Money In This Month\", \"col\": 3}}, {\"id\": \"ehw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hive Upcoming Events\", \"col\": 3}}, {\"id\": \"ehw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hive Checked In Today\", \"col\": 3}}, {\"id\": \"ehw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hive Awaiting Payment\", \"col\": 3}}, {\"id\": \"ehw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hive Proposals to Review\", \"col\": 3}}, {\"id\": \"ehw0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hive Sponsorship Outstanding\", \"col\": 3}}, {\"id\": \"ehw0000008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hive Waitlist\", \"col\": 3}}, {\"id\": \"ehw0000009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ehw0000010\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Run the Event</b></span>\", \"col\": 12}}, {\"id\": \"ehw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Event Hub\", \"col\": 4}}, {\"id\": \"ehw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Check-in\", \"col\": 4}}, {\"id\": \"ehw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Agenda Builder\", \"col\": 4}}, {\"id\": \"ehw0000014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Events\", \"col\": 4}}, {\"id\": \"ehw0000015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bookings\", \"col\": 4}}, {\"id\": \"ehw0000016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sponsorships\", \"col\": 4}}, {\"id\": \"ehw0000017\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ehw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Hive Tickets Sold\", \"col\": 8}}, {\"id\": \"ehw0000019\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Hive Bookings by Source\", \"col\": 4}}, {\"id\": \"ehw0000020\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Hive Money In\", \"col\": 8}}, {\"id\": \"ehw0000021\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Hive Proposals by Status\", \"col\": 4}}, {\"id\": \"ehw0000022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ehw0000023\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"ehw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Events\", \"col\": 4}}, {\"id\": \"ehw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Ticketing\", \"col\": 4}}, {\"id\": \"ehw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Programme\", \"col\": 4}}, {\"id\": \"ehw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Sponsors and Exhibitors\", \"col\": 4}}, {\"id\": \"ehw0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"ehw0000029\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-19 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "calendar",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "EventHive",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Events",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Event Hub",
+   "link_count": 0,
+   "link_to": "hive-event-hub",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Event",
+   "link_count": 0,
+   "link_to": "Hive Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Ticket Type",
+   "link_count": 0,
+   "link_to": "Hive Ticket Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Discount Code",
+   "link_count": 0,
+   "link_to": "Hive Discount Code",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Announcement",
+   "link_count": 0,
+   "link_to": "Hive Announcement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Event Expense",
+   "link_count": 0,
+   "link_to": "Hive Event Expense",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ticketing",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Check-in",
+   "link_count": 0,
+   "link_to": "hive-check-in",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Registration",
+   "link_count": 0,
+   "link_to": "Hive Registration",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Ticket",
+   "link_count": 0,
+   "link_to": "Hive Ticket",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Attendee",
+   "link_count": 0,
+   "link_to": "Hive Attendee",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Payment",
+   "link_count": 0,
+   "link_to": "Hive Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Waitlist Entry",
+   "link_count": 0,
+   "link_to": "Hive Waitlist Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Check In",
+   "link_count": 0,
+   "link_to": "Hive Check In",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Programme",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agenda Builder",
+   "link_count": 0,
+   "link_to": "hive-agenda-builder",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Session",
+   "link_count": 0,
+   "link_to": "Hive Session",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Speaker",
+   "link_count": 0,
+   "link_to": "Hive Speaker",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Talk Proposal",
+   "link_count": 0,
+   "link_to": "Hive Talk Proposal",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Session Booking",
+   "link_count": 0,
+   "link_to": "Hive Session Booking",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Feedback",
+   "link_count": 0,
+   "link_to": "Hive Feedback",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sponsors and Exhibitors",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Sponsor",
+   "link_count": 0,
+   "link_to": "Hive Sponsor",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Sponsorship",
+   "link_count": 0,
+   "link_to": "Hive Sponsorship",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Sponsorship Package",
+   "link_count": 0,
+   "link_to": "Hive Sponsorship Package",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Booth",
+   "link_count": 0,
+   "link_to": "Hive Booth",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Lead",
+   "link_count": 0,
+   "link_to": "Hive Lead",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 10,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Ticket Sales",
+   "link_count": 0,
+   "link_to": "Hive Ticket Sales",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Sales Trend",
+   "link_count": 0,
+   "link_to": "Hive Sales Trend",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Attendee List",
+   "link_count": 0,
+   "link_to": "Hive Attendee List",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Check In Summary",
+   "link_count": 0,
+   "link_to": "Hive Check In Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Event Profit and Loss",
+   "link_count": 0,
+   "link_to": "Hive Event Profit and Loss",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Discount Code Usage",
+   "link_count": 0,
+   "link_to": "Hive Discount Code Usage",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Session Ratings",
+   "link_count": 0,
+   "link_to": "Hive Session Ratings",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Proposal Ranking",
+   "link_count": 0,
+   "link_to": "Hive Proposal Ranking",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Sponsorship Revenue",
+   "link_count": 0,
+   "link_to": "Hive Sponsorship Revenue",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hive Exhibitor Leads",
+   "link_count": 0,
+   "link_to": "Hive Exhibitor Leads",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "EventHive Settings",
+   "link_count": 0,
+   "link_to": "EventHive Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Venue",
+   "link_count": 0,
+   "link_to": "Hive Venue",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Room",
+   "link_count": 0,
+   "link_to": "Hive Room",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Track",
+   "link_count": 0,
+   "link_to": "Hive Track",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hive Payment Mode",
+   "link_count": 0,
+   "link_to": "Hive Payment Mode",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Events",
+ "name": "EventHive",
+ "number_cards": [
+  {
+   "label": "Hive Tickets Sold This Month",
+   "number_card_name": "Hive Tickets Sold This Month"
+  },
+  {
+   "label": "Hive Money In This Month",
+   "number_card_name": "Hive Money In This Month"
+  },
+  {
+   "label": "Hive Upcoming Events",
+   "number_card_name": "Hive Upcoming Events"
+  },
+  {
+   "label": "Hive Checked In Today",
+   "number_card_name": "Hive Checked In Today"
+  },
+  {
+   "label": "Hive Awaiting Payment",
+   "number_card_name": "Hive Awaiting Payment"
+  },
+  {
+   "label": "Hive Proposals to Review",
+   "number_card_name": "Hive Proposals to Review"
+  },
+  {
+   "label": "Hive Sponsorship Outstanding",
+   "number_card_name": "Hive Sponsorship Outstanding"
+  },
+  {
+   "label": "Hive Waitlist",
+   "number_card_name": "Hive Waitlist"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Hive Manager"
+  },
+  {
+   "role": "Hive Organizer"
+  },
+  {
+   "role": "Hive Check-in Staff"
+  },
+  {
+   "role": "Hive Reviewer"
+  },
+  {
+   "role": "Hive Finance"
+  }
+ ],
+ "sequence_id": 19.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Event Hub",
+   "link_to": "hive-event-hub",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Check-in",
+   "link_to": "hive-check-in",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Agenda Builder",
+   "link_to": "hive-agenda-builder",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Events",
+   "link_to": "Hive Event",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Bookings",
+   "link_to": "Hive Registration",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Sponsorships",
+   "link_to": "Hive Sponsorship",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "EventHive"
+}

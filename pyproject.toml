@@ -1,0 +1,42 @@
+[project]
+name = "event_hive"
+authors = [
+    { name = "Usama Abdullah", email = "uabdullah425@gmail.com" }
+]
+description = "Event, conference and ticketing platform on Frappe: public event pages with online checkout (Frappe Payments gateways), ticket types, discount and access codes, waitlists, QR tickets and badges, on-site check-in, an agenda builder, call for papers with blind review, sponsorship packages, exhibitor lead capture and revenue reports (ERPNext optional)"
+requires-python = ">=3.14"
+readme = "README.md"
+license = { file = "license.txt" }
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=16.0.0" # Installed and managed by bench.
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "event_hive"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = [
+    "B017", "B018", "B023", "B904", "E101", "E402", "E501", "E741",
+    "F401", "F403", "F405", "F722", "W191", "RUF001", "RUF012",
+    # translations use positional placeholders ("{0}") and .format(), like Frappe itself
+    "UP030", "UP031", "UP032", "UP037", "UP040",
+]
+typing-modules = ["frappe.types.DF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+docstring-code-format = true

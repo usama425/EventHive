@@ -1,0 +1,77 @@
+/* EventHive desk pages: Event Hub, Agenda Builder and Check-in */
+.hive-empty { padding: 3rem; text-align: center; color: var(--text-muted); }
+.hive-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.hive-kpi { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; }
+.hive-kpi__value { font-size: 22px; font-weight: 700; color: var(--heading-color); }
+.hive-kpi__label { color: var(--text-muted); font-size: 12px; }
+.hive-kpi__note { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.hive-bar { height: 6px; border-radius: 3px; background: var(--gray-200); overflow: hidden; margin-top: 6px; min-width: 60px; }
+.hive-bar__fill { height: 100%; background: #4f46e5; }
+.hive-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; }
+.hive-card__title { font-weight: 600; margin-bottom: 8px; }
+
+/* Event Hub */
+.hive-hub__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.hive-hub__title { font-size: 20px; font-weight: 700; color: var(--heading-color); }
+.hive-hub__forecast { margin: -4px 0 12px; color: var(--text-muted); font-size: 12px; }
+.hive-hub__grid { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.hive-card--wide { grid-column: span 1; }
+.hive-alerts { padding-left: 18px; margin: 0; }
+.hive-alerts li { margin-bottom: 6px; }
+.hive-alerts a { cursor: pointer; }
+
+/* Agenda Builder */
+.hive-agenda__toolbar { margin-bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.hive-agenda__layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; }
+.hive-agenda__grid { display: flex; overflow-x: auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; }
+.hive-agenda__hours { position: relative; width: 52px; flex: none; margin-top: 34px; border-right: 1px solid var(--border-color); }
+.hive-agenda__hour { position: absolute; right: 6px; font-size: 11px; color: var(--text-muted); transform: translateY(-6px); }
+.hive-agenda__cols { display: flex; flex: 1; }
+.hive-agenda__col { flex: 1; min-width: 170px; border-right: 1px solid var(--border-color); }
+.hive-agenda__room { height: 34px; line-height: 34px; text-align: center; font-weight: 600; border-bottom: 1px solid var(--border-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+.hive-agenda__lane { position: relative; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 71px, var(--border-color) 71px, var(--border-color) 72px); cursor: copy; }
+.hive-agenda--over { background-color: var(--highlight-color, #eef2ff); }
+.hive-agenda__session { position: absolute; left: 4px; right: 4px; background: var(--bg-light-gray, #f8fafc); border: 1px solid var(--border-color); border-left: 4px solid #64748b; border-radius: 6px; padding: 2px 6px; font-size: 11px; overflow: hidden; cursor: grab; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+.hive-agenda__session--clash { border-color: #dc2626; box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25); }
+.hive-agenda__session--hidden { opacity: 0.6; border-style: dashed; }
+.hive-agenda__time { color: var(--text-muted); }
+.hive-agenda__title { font-weight: 600; line-height: 1.25; }
+.hive-agenda__speakers { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hive-agenda__side { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px; align-self: start; }
+.hive-agenda__side-title { font-weight: 600; margin: 4px 0 8px; }
+.hive-agenda__unscheduled { min-height: 80px; margin-bottom: 12px; }
+.hive-agenda__card { border: 1px solid var(--border-color); border-left: 4px solid #64748b; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; cursor: grab; font-size: 12px; background: var(--bg-color); }
+.hive-agenda__clashes { padding-left: 16px; font-size: 12px; }
+.hive-agenda__legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+.hive-agenda__legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+
+/* Check-in */
+.hive-door { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
+.hive-door__input { font-size: 20px; height: 54px; }
+.hive-door__matches { margin: 6px 0; }
+.hive-door__match { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 4px; cursor: pointer; background: var(--card-bg); }
+.hive-door__match:hover { border-color: #4f46e5; }
+.hive-door__nomatch { color: var(--text-muted); padding: 6px; }
+.hive-door__result { margin-top: 10px; border-radius: 14px; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; transition: background 0.2s; }
+.hive-door__result--idle { background: var(--bg-light-gray, #f3f4f6); color: var(--text-muted); font-size: 18px; }
+.hive-door__result--ok { background: #dcfce7; color: #14532d; }
+.hive-door__result--again { background: #dbeafe; color: #1e3a8a; }
+.hive-door__result--no { background: #fee2e2; color: #7f1d1d; }
+.hive-door__verdict { font-size: 36px; font-weight: 800; }
+.hive-door__name { font-size: 28px; font-weight: 700; margin-top: 6px; }
+.hive-door__company { font-size: 18px; }
+.hive-door__band { color: #fff; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 16px; border-radius: 4px; margin: 10px 0; }
+.hive-door__message { font-size: 16px; margin-top: 6px; }
+.hive-door__answers { margin-top: 6px; }
+.hive-door__actions { margin-top: 14px; display: flex; gap: 8px; }
+.hive-door__side { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; }
+.hive-door__big { font-size: 32px; font-weight: 800; color: var(--heading-color); }
+.hive-door__types { margin: 10px 0; }
+.hive-door__type { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; border-bottom: 1px dashed var(--border-color); }
+.hive-door__recent-title { font-weight: 600; margin: 10px 0 6px; }
+.hive-door__scan { font-size: 12px; padding: 5px 0; border-bottom: 1px solid var(--border-color); }
+.hive-door__scan a { margin-left: 6px; cursor: pointer; }
+
+@media (max-width: 991px) {
+	.hive-hub__grid, .hive-agenda__layout, .hive-door { grid-template-columns: 1fr; }
+}

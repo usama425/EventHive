@@ -1,0 +1,28 @@
+{#- A block for Frappe's Web Page builder: the next published events as cards. -#}
+{%- set rows = hive_event_cards(50) -%}
+{%- set wanted = (limit or 3) | int -%}
+<section class="eh-web eh-block">
+	{%- if title -%}<h2 class="eh-block__title">{{ title }}</h2>{%- endif -%}
+	{%- if subtitle -%}<p class="eh-block__subtitle">{{ subtitle }}</p>{%- endif -%}
+	<div class="eh-event-grid">
+	{%- set ns = namespace(shown=0) -%}
+	{%- for ev in rows if (not event_type or ev.event_type == event_type) and ns.shown < wanted -%}
+		{%- set ns.shown = ns.shown + 1 -%}
+		<a class="eh-event-card" href="/{{ ev.route }}">
+			<div class="eh-event-card__image" {% if ev.banner_image %}style="background-image: url('{{ ev.banner_image }}')"{% endif %}>
+				<span class="eh-chip">{{ _(ev.event_type) }}</span>
+				{%- if ev.sold_out %}<span class="eh-chip eh-chip--dark">{{ _("Sold out") }}</span>{% endif -%}
+			</div>
+			<div class="eh-event-card__body">
+				<div class="eh-event-card__when">{{ ev.when }}</div>
+				<div class="eh-event-card__title">{{ ev.event_name|e }}</div>
+				<div class="eh-muted">{% if ev.event_format == "Online" %}{{ _("Online") }}{% else %}{{ (ev.venue_name or "")|e }}{% endif %}</div>
+				{%- if ev.price %}<div class="eh-event-card__price">{{ ev.price }}</div>{% endif -%}
+			</div>
+		</a>
+	{%- else -%}
+		<p class="eh-muted">{{ _("No upcoming events right now.") }}</p>
+	{%- endfor -%}
+	</div>
+	{%- if button_label -%}<div class="eh-block__more"><a class="btn btn-primary" href="/events">{{ button_label }}</a></div>{%- endif -%}
+</section>

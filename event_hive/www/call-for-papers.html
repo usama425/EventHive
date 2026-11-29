@@ -1,0 +1,95 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="eh-web eh-cfp">
+	{% if event %}
+	<a class="eh-back" href="/{{ event.route }}">← {{ event.event_name|e }}</a>
+	<h1>{{ _("Call for Papers") }}</h1>
+	<div class="eh-muted">{{ event.event_name|e }} · {{ when }}{% if event.proposal_deadline %} · {{ _("Closes {0}").format(frappe.format(event.proposal_deadline, "Datetime")) }}{% endif %}</div>
+	{% if event.proposal_guidelines %}<div class="eh-card eh-pre">{{ event.proposal_guidelines|e }}</div>{% endif %}
+	{% if closed_reason %}
+	<div class="eh-card">{{ closed_reason }}</div>
+	{% else %}
+	<form class="eh-card eh-form eh-proposal">
+		<h3>{{ _("Your talk") }}</h3>
+		<div class="eh-field"><label>{{ _("Title") }} <span class="eh-req">*</span></label><input class="form-control" name="title" maxlength="140" required></div>
+		<div class="eh-grid2">
+			<div class="eh-field"><label>{{ _("Format") }}</label><select class="form-control" name="session_type">{% for f in ["Talk", "Lightning Talk", "Workshop", "Panel", "Keynote"] %}<option value="{{ f }}">{{ _(f) }}</option>{% endfor %}</select></div>
+			<div class="eh-field"><label>{{ _("Minutes") }}</label><input class="form-control" name="duration" type="number" min="5" max="480" value="30"></div>
+			<div class="eh-field"><label>{{ _("Track") }}</label><select class="form-control" name="track"><option value=""></option>{% for t in tracks %}<option>{{ t|e }}</option>{% endfor %}</select></div>
+			<div class="eh-field"><label>{{ _("Level") }}</label><select class="form-control" name="level">{% for l in ["All Levels", "Beginner", "Intermediate", "Advanced"] %}<option value="{{ l }}">{{ _(l) }}</option>{% endfor %}</select></div>
+		</div>
+		<div class="eh-field"><label>{{ _("Abstract (shown on the agenda if accepted)") }} <span class="eh-req">*</span></label><textarea class="form-control" name="abstract" rows="5" required></textarea></div>
+		<div class="eh-field"><label>{{ _("Outline for the reviewers") }}</label><textarea class="form-control" name="outline" rows="4"></textarea></div>
+		<div class="eh-field"><label>{{ _("What will the audience learn?") }}</label><textarea class="form-control" name="takeaways" rows="2"></textarea></div>
+		<h3>{{ _("About you") }}</h3>
+		<div class="eh-grid2">
+			<div class="eh-field"><label>{{ _("Name") }} <span class="eh-req">*</span></label><input class="form-control" name="speaker_name" value="{{ (user_name or '')|e }}" required></div>
+			<div class="eh-field"><label>{{ _("Email") }} <span class="eh-req">*</span></label><input class="form-control" name="speaker_email" type="email" value="{{ (user_email or '')|e }}" required></div>
+			<div class="eh-field"><label>{{ _("Company") }}</label><input class="form-control" name="speaker_company"></div>
+			<div class="eh-field"><label>{{ _("Job title") }}</label><input class="form-control" name="speaker_designation"></div>
+		</div>
+		<div class="eh-field"><label>{{ _("Short bio") }}</label><textarea class="form-control" name="speaker_bio" rows="3"></textarea></div>
+		<p class="eh-small eh-muted">{{ _("Reviews are blind: reviewers see your talk, not your name.") }}</p>
+		<button class="btn btn-primary btn-lg" type="submit">{{ _("Submit Proposal") }}</button>
+	</form>
+	{% endif %}
+	{% else %}
+	<h1>{{ _("Call for Papers") }}</h1>
+	{% if open_calls %}
+	<div class="eh-list">
+		{% for e in open_calls %}
+		<a class="eh-card eh-list__item" href="/call-for-papers?event={{ e.name }}">
+			<div><div class="eh-list__title">{{ e.event_name|e }}</div><div class="eh-muted">{{ e.when }}{% if e.proposal_deadline %} · {{ _("Closes {0}").format(frappe.format(e.proposal_deadline, "Datetime")) }}{% endif %}</div></div>
+			<span class="btn btn-default btn-sm">{{ _("Submit a Talk") }}</span>
+		</a>
+		{% endfor %}
+	</div>
+	{% else %}
+	<div class="eh-card eh-muted">{{ _("No calls for papers are open right now.") }}</div>
+	{% endif %}
+	{% endif %}
+
+	{% if my_proposals %}
+	<h2 class="eh-subhead">{{ _("My Proposals") }}</h2>
+	<div class="eh-list">
+		{% for p in my_proposals %}
+		<div class="eh-card eh-list__item">
+			<div><div class="eh-list__title">{{ p.title|e }}</div><div class="eh-muted">{{ p.event_name|e }} · {{ _(p.session_type) }} · {{ frappe.format(p.submitted_on, "Date") }}</div></div>
+			<div><span class="eh-status eh-status--{{ p.status|lower|replace(' ', '-') }}">{{ _(p.status) }}</span>
+				{% if p.status in ("Submitted", "Under Review") %}<a href="#" class="eh-small" data-withdraw="{{ p.name }}">{{ _("Withdraw") }}</a>{% endif %}</div>
+		</div>
+		{% endfor %}
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const data = {{ page_data | tojson }};
+	$(".eh-cfp").on("submit", ".eh-proposal", function (e) {
+		e.preventDefault();
+		const form = Object.fromEntries(new FormData(this).entries());
+		if (!form.title || !form.abstract || !form.speaker_name || !form.speaker_email) {
+			frappe.msgprint(__("Please fill in the required fields."));
+			return;
+		}
+		frappe.call({
+			method: "event_hive.portal_api.submit_proposal",
+			args: { event: data.event, data: JSON.stringify(form) },
+			freeze: true,
+			callback: () => $(this).replaceWith(`<div class="eh-card eh-success">${__("Thank you! Your proposal is in. We'll email you when the programme team has decided.")}</div>`),
+		});
+	});
+	$(".eh-cfp").on("click", "[data-withdraw]", function (e) {
+		e.preventDefault();
+		const proposal = $(this).data("withdraw");
+		frappe.confirm(__("Withdraw this proposal?"), () =>
+			frappe.call({ method: "event_hive.portal_api.withdraw_proposal", args: { proposal }, callback: () => window.location.reload() })
+		);
+	});
+});
+</script>
+{% endblock %}

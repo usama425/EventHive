@@ -1,0 +1,224 @@
+{% extends "templates/web.html" %}
+
+{% macro question(q, prefix) %}
+<div class="eh-field">
+	<label>{{ q.label|e }}{% if q.reqd %} <span class="eh-req">*</span>{% endif %}</label>
+	{% if q.question_type == "Long Text" %}
+		<textarea class="form-control" data-key="{{ q.key }}" data-type="{{ q.question_type }}" {% if q.reqd %}required{% endif %} rows="3"></textarea>
+	{% elif q.question_type == "Select" %}
+		<select class="form-control" data-key="{{ q.key }}" data-type="{{ q.question_type }}" {% if q.reqd %}required{% endif %}>
+			<option value=""></option>
+			{% for choice in (q.options or "").split("\n") %}{% if choice.strip() %}<option>{{ choice.strip()|e }}</option>{% endif %}{% endfor %}
+		</select>
+	{% elif q.question_type == "Check" %}
+		<label class="eh-check"><input type="checkbox" data-key="{{ q.key }}" data-type="{{ q.question_type }}" {% if q.reqd %}required{% endif %}> {{ _("Yes") }}</label>
+	{% elif q.question_type == "Number" %}
+		<input class="form-control" type="number" data-key="{{ q.key }}" data-type="{{ q.question_type }}" {% if q.reqd %}required{% endif %}>
+	{% elif q.question_type == "Date" %}
+		<input class="form-control" type="date" data-key="{{ q.key }}" data-type="{{ q.question_type }}" {% if q.reqd %}required{% endif %}>
+	{% else %}
+		<input class="form-control" data-key="{{ q.key }}" data-type="{{ q.question_type }}" {% if q.reqd %}required{% endif %}>
+	{% endif %}
+</div>
+{% endmacro %}
+
+{% block page_content %}
+<div class="eh-web eh-checkout">
+	<a class="eh-back" href="/{{ event.route }}#tickets">← {{ event.event_name|e }}</a>
+	<h1>{{ _("Your Booking") }}</h1>
+	<div class="eh-muted">{{ info.when }} · {% if info.venue %}{{ info.venue|e }}{% else %}{{ (info.online_platform or _("Online"))|e }}{% endif %}</div>
+
+	{% if closed_reason %}
+	<div class="eh-card">{{ closed_reason }}</div>
+	{% elif not selection %}
+	<div class="eh-card">{{ _("Choose your tickets on the event page first.") }} <a href="/{{ event.route }}#tickets">{{ _("Back to the tickets") }}</a></div>
+	{% else %}
+	{% if code_error %}<div class="eh-banner eh-banner--red">{{ code_error|e }}</div>{% endif %}
+	{% if offer %}<div class="eh-banner eh-banner--green">{{ _("Your waitlist offer is held until {0}.").format(frappe.format(offer.offer_expires, "Datetime")) }}</div>{% endif %}
+	<form class="eh-layout eh-checkout__form" novalidate>
+		<main class="eh-main">
+			<section class="eh-card">
+				<h3>{{ _("Your details") }}</h3>
+				<div class="eh-grid2">
+					<div class="eh-field"><label>{{ _("Full name") }} <span class="eh-req">*</span></label><input class="form-control" name="buyer_name" value="{{ (buyer.full_name or '')|e }}" required></div>
+					<div class="eh-field"><label>{{ _("Email") }} <span class="eh-req">*</span></label><input class="form-control" name="buyer_email" type="email" value="{{ (buyer.email or '')|e }}" required></div>
+					<div class="eh-field"><label>{{ _("Phone") }}</label><input class="form-control" name="buyer_phone" value="{{ (buyer.mobile_no or '')|e }}"></div>
+					<div class="eh-field"><label>{{ _("Company") }}</label><input class="form-control" name="buyer_company"></div>
+				</div>
+				{% for q in buyer_questions %}{{ question(q, "buyer") }}{% endfor %}
+			</section>
+
+			{% if each_ticket %}
+			{% set ns = namespace(n=0) %}
+			{% for s in selection %}
+				{% for i in range(s.quantity) %}
+				{% set ns.n = ns.n + 1 %}
+				<section class="eh-card eh-attendee" data-ticket-type="{{ s.name }}">
+					<h3>{{ _("Ticket {0}: {1}").format(ns.n, s.ticket_name|e) }}</h3>
+					{% if ns.n == 1 %}<label class="eh-check eh-me"><input type="checkbox" class="eh-me__box"> {{ _("This ticket is for me") }}</label>{% endif %}
+					<div class="eh-grid2">
+						<div class="eh-field"><label>{{ _("Attendee name") }} <span class="eh-req">*</span></label><input class="form-control" name="attendee_name" required></div>
+						<div class="eh-field"><label>{{ _("Attendee email") }} <span class="eh-req">*</span></label><input class="form-control" name="attendee_email" type="email" required></div>
+						{% if collect_company %}
+						<div class="eh-field"><label>{{ _("Company") }}</label><input class="form-control" name="company"></div>
+						<div class="eh-field"><label>{{ _("Job title") }}</label><input class="form-control" name="job_title"></div>
+						{% endif %}
+						{% if collect_phone %}<div class="eh-field"><label>{{ _("Phone") }}</label><input class="form-control" name="phone"></div>{% endif %}
+					</div>
+					{% for q in attendee_questions %}{{ question(q, "attendee") }}{% endfor %}
+				</section>
+				{% endfor %}
+			{% endfor %}
+			{% else %}
+				{% for s in selection %}{% for i in range(s.quantity) %}<div class="eh-attendee" data-ticket-type="{{ s.name }}" hidden></div>{% endfor %}{% endfor %}
+			{% endif %}
+
+			<section class="eh-card eh-paybox" hidden>
+				<h3>{{ _("Payment") }}</h3>
+				{% if pay_online %}<label class="eh-radio"><input type="radio" name="payment_method" value="Online" checked> {{ _("Pay now online") }}</label>{% endif %}
+				{% if pay_offline %}<label class="eh-radio"><input type="radio" name="payment_method" value="Bank Transfer" {% if not pay_online %}checked{% endif %}> {{ _("Pay later by bank transfer") }}</label>
+				<div class="eh-muted eh-small eh-pre">{{ (offline_instructions or "")|e }}</div>{% endif %}
+				{% if not pay_online and not pay_offline %}<p class="eh-warn">{{ _("Paid tickets can't be booked online at the moment. Please contact the organiser.") }}</p>{% endif %}
+			</section>
+
+			<section class="eh-card">
+				<label class="eh-check"><input type="checkbox" name="consent" required> {{ (consent_text or _("I agree to the terms and conditions."))|e }}{% if terms_url %} <a href="{{ terms_url }}" target="_blank" rel="noopener">{{ _("Terms") }}</a>{% endif %}</label>
+				{% if marketing_label %}<label class="eh-check"><input type="checkbox" name="marketing"> {{ marketing_label|e }}</label>{% endif %}
+			</section>
+		</main>
+
+		<aside class="eh-side">
+			<div class="eh-card eh-summary">
+				<h3>{{ _("Order") }}</h3>
+				<table class="eh-summary__table">
+					{% for s in selection %}<tr><td>{{ s.quantity }} × {{ s.ticket_name|e }}</td><td class="text-right">{{ s.price_label }}</td></tr>{% endfor %}
+				</table>
+				<div class="eh-summary__totals"></div>
+				{% if not offer %}
+				<div class="eh-code__row"><input class="form-control" name="code" placeholder="{{ _('Discount code') }}" value="{{ code|e }}"><button class="btn btn-default eh-code__apply" type="button">{{ _("Apply") }}</button></div>
+				<div class="eh-code__message eh-small"></div>
+				{% endif %}
+				<button class="btn btn-primary btn-lg btn-block eh-book" type="submit">{{ _("Book") }}</button>
+				<div class="eh-small eh-muted">{{ _("Your details are used for this event only, as described in the terms.") }}</div>
+			</div>
+		</aside>
+	</form>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const data = {{ page_data | tojson }};
+	const $form = $(".eh-checkout__form");
+	if (!$form.length) return;
+	const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
+	let code = data.code || "";
+
+	function ticket_types() {
+		const out = [];
+		data.selection.forEach((s) => { for (let i = 0; i < s.quantity; i++) out.push(s.name); });
+		return out;
+	}
+
+	function quote() {
+		frappe.call({
+			method: "event_hive.portal_api.quote",
+			args: { event: data.event, ticket_types: JSON.stringify(ticket_types()), code: code || null },
+			callback: (r) => {
+				const q = r.message;
+				const rows = [`<tr><td>${__("Subtotal")}</td><td class="text-right">${esc(q.subtotal)}</td></tr>`];
+				if (q.discount) rows.push(`<tr><td>${__("Discount")}</td><td class="text-right">-${esc(q.discount)}</td></tr>`);
+				if (q.tax) rows.push(`<tr><td>${esc(q.tax_label)}</td><td class="text-right">${esc(q.tax)}</td></tr>`);
+				rows.push(`<tr class="eh-summary__grand"><td>${__("Total")}</td><td class="text-right">${esc(q.total)}</td></tr>`);
+				$form.find(".eh-summary__totals").html(`<table class="eh-summary__table">${rows.join("")}</table>`);
+				$form.find(".eh-code__message").text(q.note || "");
+				$form.find(".eh-paybox").attr("hidden", !(q.total_value > 0));
+				$form.find(".eh-book").text(q.total_value > 0 ? __("Book and Pay {0}", [q.total]) : __("Book"));
+			},
+			error: () => {
+				code = "";
+				$form.find("input[name=code]").val("");
+			},
+		});
+	}
+
+	$form.on("click", ".eh-code__apply", () => {
+		code = $form.find("input[name=code]").val().trim();
+		quote();
+	});
+
+	$form.on("change", ".eh-me__box", function () {
+		const $card = $(this).closest(".eh-attendee");
+		if (this.checked) {
+			$card.find("[name=attendee_name]").val($form.find("[name=buyer_name]").val());
+			$card.find("[name=attendee_email]").val($form.find("[name=buyer_email]").val());
+			$card.find("[name=company]").val($form.find("[name=buyer_company]").val());
+		}
+	});
+
+	function answers($scope) {
+		const out = {};
+		$scope.find("[data-key]").each(function () {
+			const $el = $(this);
+			out[$el.data("key")] = $el.data("type") === "Check" ? (this.checked ? 1 : 0) : $el.val();
+		});
+		return out;
+	}
+
+	$form.on("submit", (e) => {
+		e.preventDefault();
+		const invalid = $form.find("[required]").filter(function () {
+			return this.type === "checkbox" ? !this.checked : !String($(this).val() || "").trim();
+		});
+		if (invalid.length) {
+			invalid.first().trigger("focus");
+			frappe.msgprint(__("Please fill in the required fields."));
+			return;
+		}
+		const buyer = {
+			name: $form.find("[name=buyer_name]").val(),
+			email: $form.find("[name=buyer_email]").val(),
+			phone: $form.find("[name=buyer_phone]").val(),
+			company: $form.find("[name=buyer_company]").val(),
+		};
+		const lines = $form.find(".eh-attendee").map(function () {
+			const $c = $(this);
+			return {
+				ticket_type: $c.data("ticket-type"),
+				attendee_name: data.each_ticket ? $c.find("[name=attendee_name]").val() : buyer.name,
+				attendee_email: data.each_ticket ? $c.find("[name=attendee_email]").val() : buyer.email,
+				company: $c.find("[name=company]").val() || (data.each_ticket ? "" : buyer.company),
+				job_title: $c.find("[name=job_title]").val() || "",
+				phone: $c.find("[name=phone]").val() || "",
+				answers: answers($c),
+			};
+		}).get();
+		const payload = {
+			event: data.event,
+			buyer,
+			lines,
+			answers: answers($form.find(".eh-main > .eh-card").first()),
+			code: code || null,
+			payment_method: $form.find("[name=payment_method]:checked").val() || null,
+			consent: $form.find("[name=consent]").is(":checked") ? 1 : 0,
+			marketing: $form.find("[name=marketing]").is(":checked") ? 1 : 0,
+			offer: data.offer ? data.offer.name : null,
+			key: data.offer ? data.offer.key : null,
+		};
+		const $btn = $form.find(".eh-book").prop("disabled", true);
+		frappe.call({
+			method: "event_hive.portal_api.checkout",
+			args: { data: JSON.stringify(payload) },
+			freeze: true,
+			freeze_message: __("Booking your tickets..."),
+			callback: (r) => (window.location.href = r.message.redirect),
+			always: () => $btn.prop("disabled", false),
+		});
+	});
+
+	quote();
+});
+</script>
+{% endblock %}

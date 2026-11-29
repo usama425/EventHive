@@ -1,0 +1,4 @@
+<p>{{ _("Hello {0},").format(previous.name|e) }}</p>
+<p>{{ _("Your ticket for {0} has been passed on to {1}. Your old ticket and its QR code no longer work.").format("<b>" ~ (event.title|e) ~ "</b>", ticket.attendee_name|e) }}</p>
+<p>{{ _("If you didn't expect this, please reply to this email.") }}</p>
+<p>{{ org.name|e }}</p>

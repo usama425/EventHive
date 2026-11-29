@@ -1,0 +1,44 @@
+{
+ "creation": "2026-11-19 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [
+  {
+   "fieldname": "event",
+   "fieldtype": "Link",
+   "label": "Event",
+   "options": "Hive Event",
+   "reqd": 1
+  },
+  {
+   "description": "Empty = the event's name.",
+   "fieldname": "heading",
+   "fieldtype": "Data",
+   "label": "Heading",
+   "reqd": 0
+  },
+  {
+   "default": "Get Your Ticket",
+   "fieldname": "button_label",
+   "fieldtype": "Data",
+   "label": "Button Label",
+   "reqd": 0
+  },
+  {
+   "default": "1",
+   "fieldname": "show_countdown",
+   "fieldtype": "Check",
+   "label": "Show a Countdown",
+   "reqd": 0
+  }
+ ],
+ "idx": 0,
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Events",
+ "name": "Hive Featured Event",
+ "owner": "Administrator",
+ "standard": 1,
+ "template": "",
+ "type": "Section"
+}

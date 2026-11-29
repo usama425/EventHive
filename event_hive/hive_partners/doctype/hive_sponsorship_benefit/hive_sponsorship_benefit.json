@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-19 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "benefit",
+  "benefit_type",
+  "quantity",
+  "delivered",
+  "delivered_on",
+  "notes"
+ ],
+ "fields": [
+  {
+   "columns": 4,
+   "fieldname": "benefit",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Benefit",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "Branding",
+   "fieldname": "benefit_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Branding\nPasses\nBooth\nSpeaking\nDigital\nHospitality\nOther"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Quantity"
+  },
+  {
+   "columns": 1,
+   "fieldname": "delivered",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Delivered"
+  },
+  {
+   "columns": 2,
+   "fieldname": "delivered_on",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Delivered On"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hive Partners",
+ "name": "Hive Sponsorship Benefit",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

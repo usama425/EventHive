@@ -1,0 +1,13 @@
+<p>{{ _("Hello {0},").format(doc.buyer_name|e) }}</p>
+{% if kind == "rejected" %}
+<p>{{ _("We're sorry: your booking request {0} for {1} could not be approved.").format(doc.name, "<b>" ~ (event.title|e) ~ "</b>") }}</p>
+{% if doc.cancellation_reason %}<p>{{ doc.cancellation_reason|e }}</p>{% endif %}
+{% elif kind == "expired" %}
+<p>{{ _("Your reservation {0} for {1} has expired because it was not paid in time, and the tickets have gone back on sale.").format(doc.name, "<b>" ~ (event.title|e) ~ "</b>") }}</p>
+{% if event_page %}<p><a href="{{ frappe.utils.get_url('/' ~ event_page) }}">{{ _("Book again") }}</a></p>{% endif %}
+{% else %}
+<p>{{ _("Your booking {0} for {1} has been cancelled.").format(doc.name, "<b>" ~ (event.title|e) ~ "</b>") }}</p>
+{% if doc.cancellation_reason %}<p>{{ _("Reason") }}: {{ doc.cancellation_reason|e }}</p>{% endif %}
+{% if doc.refund_due %}<p>{{ _("A refund of {0} will be paid back to you shortly.").format("<b>" ~ frappe.format(doc.refund_due, {"fieldtype": "Currency", "options": doc.currency}) ~ "</b>") }}</p>{% endif %}
+{% endif %}
+<p>{{ org.name|e }}{% if org.email %} · {{ org.email|e }}{% endif %}</p>

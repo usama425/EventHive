@@ -1,0 +1,22 @@
+{%- set label = "color:#6b7280;padding:6px 14px 6px 0" -%}
+{% if for_attendee %}
+<p>{{ _("Hello {0},").format(doc.attendee_name|e) }}</p>
+<p>{{ _("Here is your ticket for {0}. Show the QR code in the attached PDF (or on your ticket page) at the entrance.").format("<b>" ~ (event.title|e) ~ "</b>") }}</p>
+{% else %}
+<p>{{ _("Hello {0},").format(doc.buyer_name|e) }}</p>
+<p>{{ _("Your booking for {0} is confirmed. Your tickets are attached: each one has its own QR code for the entrance.").format("<b>" ~ (event.title|e) ~ "</b>") }}</p>
+{% endif %}
+<table style="border-collapse:collapse;margin:12px 0">
+	<tr><td style="{{ label }}">{{ _("When") }}</td><td>{{ event.when }}</td></tr>
+	<tr><td style="{{ label }}">{{ _("Where") }}</td><td>{% if event.venue %}{{ event.venue|e }}{% if event.city %}, {{ event.city|e }}{% endif %}{% else %}{{ (event.online_platform or _("Online"))|e }}{% endif %}</td></tr>
+	{% if not for_attendee %}<tr><td style="{{ label }}">{{ _("Booking") }}</td><td>{{ doc.name }}</td></tr>{% endif %}
+</table>
+{% if tickets|length > 1 %}
+<table style="border-collapse:collapse;margin:8px 0">
+	{% for t in tickets %}<tr><td style="padding:4px 14px 4px 0">{{ t.attendee_name|e }}</td><td style="color:#6b7280">{{ t.ticket_code }}</td></tr>{% endfor %}
+</table>
+<p>{{ _("Everyone in your booking with an email address gets their own ticket too. Someone else coming instead? Pass the ticket on from the booking page.") }}</p>
+{% endif %}
+<p><a href="{{ link }}" style="background:#4f46e5;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">{{ _("Open Your Tickets") }}</a></p>
+{% if event.online %}<p>{{ _("The joining link is on your ticket page and in the reminder before the event.") }}</p>{% endif %}
+<p>{{ _("See you there!") }}<br>{{ org.name|e }}</p>

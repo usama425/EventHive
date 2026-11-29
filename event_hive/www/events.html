@@ -1,0 +1,34 @@
+{% extends "templates/web.html" %}
+
+{% macro card(ev, past=False) %}
+<a class="eh-event-card {% if past %}eh-event-card--past{% endif %}" href="/{{ ev.route }}">
+	<div class="eh-event-card__image" {% if ev.banner_image %}style="background-image: url('{{ ev.banner_image }}')"{% endif %}>
+		<span class="eh-chip">{{ _(ev.event_type) }}</span>
+		{% if ev.status == "Cancelled" %}<span class="eh-chip eh-chip--red">{{ _("Cancelled") }}</span>{% elif ev.sold_out %}<span class="eh-chip eh-chip--dark">{{ _("Sold out") }}</span>{% endif %}
+	</div>
+	<div class="eh-event-card__body">
+		<div class="eh-event-card__when">{{ ev.when }}</div>
+		<div class="eh-event-card__title">{{ ev.event_name|e }}</div>
+		<div class="eh-muted">{% if ev.event_format == "Online" %}{{ _("Online") }}{% else %}{{ (ev.venue_name or "")|e }}{% if ev.city %}, {{ ev.city|e }}{% endif %}{% endif %}</div>
+		{% if ev.short_description %}<p class="eh-event-card__summary">{{ ev.short_description|e }}</p>{% endif %}
+		{% if ev.price and not past %}<div class="eh-event-card__price">{{ ev.price }}</div>{% endif %}
+	</div>
+</a>
+{% endmacro %}
+
+{% block page_content %}
+<div class="eh-web">
+	<div class="eh-page-head">
+		<h1>{{ title }}</h1>
+	</div>
+	{% if events %}
+	<div class="eh-event-grid">{% for ev in events %}{{ card(ev) }}{% endfor %}</div>
+	{% else %}
+	<div class="eh-card eh-muted">{{ _("No upcoming events right now. Check back soon.") }}</div>
+	{% endif %}
+	{% if past_events %}
+	<h2 class="eh-subhead">{{ _("Past Events") }}</h2>
+	<div class="eh-event-grid">{% for ev in past_events %}{{ card(ev, True) }}{% endfor %}</div>
+	{% endif %}
+</div>
+{% endblock %}
