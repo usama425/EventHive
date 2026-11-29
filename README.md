@@ -153,7 +153,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/EventHive --branch version-15
+bench get-app https://github.com/usama425/EventHive --branch version-14
 
 # install on any site (ERPNext and Payments are optional)
 bench --site your-site.local install-app event_hive
@@ -161,7 +161,7 @@ bench build --app event_hive
 bench --site your-site.local migrate
 
 # optional: online payments
-bench get-app payments --branch version-15
+bench get-app payments --branch version-14
 bench --site your-site.local install-app payments
 ```
 
