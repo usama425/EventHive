@@ -17,7 +17,7 @@ def setting(fieldname, default=None):
 
 
 def settings_link() -> str:
-	return '<a href="/desk/eventhive-settings">' + _("EventHive Settings") + "</a>"
+	return '<a href="/app/eventhive-settings">' + _("EventHive Settings") + "</a>"
 
 
 def erpnext_installed() -> bool:

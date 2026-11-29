@@ -4,12 +4,12 @@ authors = [
     { name = "Usama Abdullah", email = "uabdullah425@gmail.com" }
 ]
 description = "Event, conference and ticketing platform on Frappe: public event pages with online checkout (Frappe Payments gateways), ticket types, discount and access codes, waitlists, QR tickets and badges, on-site check-in, an agenda builder, call for papers with blind review, sponsorship packages, exhibitor lead capture and revenue reports (ERPNext optional)"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 readme = "README.md"
 license = { file = "license.txt" }
 dynamic = ["version"]
 dependencies = [
-    # "frappe~=16.0.0" # Installed and managed by bench.
+    # "frappe~=15.0.0" # Installed and managed by bench.
 ]
 
 [build-system]
@@ -20,7 +20,7 @@ build-backend = "flit_core.buildapi"
 name = "event_hive"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<17.0.0"
+frappe = ">=15.0.0,<16.0.0"
 
 [tool.ruff]
 line-length = 110

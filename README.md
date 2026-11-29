@@ -153,7 +153,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/EventHive --branch version-16
+bench get-app https://github.com/usama425/EventHive --branch version-15
 
 # install on any site (ERPNext and Payments are optional)
 bench --site your-site.local install-app event_hive
@@ -161,7 +161,7 @@ bench build --app event_hive
 bench --site your-site.local migrate
 
 # optional: online payments
-bench get-app payments --branch version-16
+bench get-app payments --branch version-15
 bench --site your-site.local install-app payments
 ```
 
@@ -184,7 +184,7 @@ On install, EventHive creates:
 
 ## Getting started
 
-1. Open **EventHive** from the apps screen (the sidebar on v14), or go to `/desk/eventhive`.
+1. Open **EventHive** from the apps screen (the sidebar on v14), or go to `/app/eventhive`.
 2. To try everything at once, open **EventHive Settings** and click **Load Sample Data**. It builds three made-up events through the real booking, payment, sponsorship and proposal flows, without sending emails:
    - **Lakeside Developer Summit 2025**: two days that are over, with 37 bookings, card and bank payments, a refunded cancellation, check-ins (with no-shows, re-entries and a refused scan), workshop attendance, feedback, three sponsors and expenses against the budget
    - **Lakeside Developer Summit 2026**, 45 days away and on sale:

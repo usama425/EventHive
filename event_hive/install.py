@@ -122,7 +122,7 @@ def after_install():
 	setup_settings()
 	sync_custom_fields()
 	frappe.db.commit()
-	print(_("EventHive installed. Open /desk/eventhive to get started."))
+	print(_("EventHive installed. Open /app/eventhive to get started."))
 
 
 def after_migrate():

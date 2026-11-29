@@ -243,7 +243,7 @@ hive.CheckIn = class CheckIn {
 				${answers ? `<div class="hive-door__answers">${answers}</div>` : ""}
 				<div class="hive-door__actions">
 					${ok && t.name ? `<button class="btn btn-default btn-sm" data-badge="${hive.escape(t.name)}">${t.badge_printed ? __("Print Badge Again") : __("Print Badge")}</button>` : ""}
-					${t.name ? `<a class="btn btn-default btn-sm" href="/desk/hive-ticket/${encodeURIComponent(t.name)}">${__("Open Ticket")}</a>` : ""}
+					${t.name ? `<a class="btn btn-default btn-sm" href="/app/hive-ticket/${encodeURIComponent(t.name)}">${__("Open Ticket")}</a>` : ""}
 				</div>`);
 		if (ok && r.print_badge && t.name) hive.print_badge(t.name);
 		this.beep(ok);

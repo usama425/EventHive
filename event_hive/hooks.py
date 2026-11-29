@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "event_hive",
 		"logo": "/assets/event_hive/images/eventhive-logo.svg",
 		"title": "EventHive",
-		"route": "/desk/eventhive",
+		"route": "/app/eventhive",
 		"has_permission": "event_hive.utils.permissions.has_app_permission",
 	}
 ]

@@ -100,7 +100,7 @@ hive.EventHub = class EventHub {
 		const recent = data.recent
 			.map(
 				(r) => `<tr>
-					<td><a href="/desk/hive-registration/${encodeURIComponent(r.name)}">${hive.escape(r.buyer_name)}</a><div class="text-muted small">${hive.escape(r.company || "")} · ${hive.escape(__(r.source))}</div></td>
+					<td><a href="/app/hive-registration/${encodeURIComponent(r.name)}">${hive.escape(r.buyer_name)}</a><div class="text-muted small">${hive.escape(r.company || "")} · ${hive.escape(__(r.source))}</div></td>
 					<td class="text-right">${r.total_tickets}</td>
 					<td class="text-right">${hive.money(r.grand_total, cur)}</td>
 					<td>${hive.pill(r.status)}</td>
