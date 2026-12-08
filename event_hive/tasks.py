@@ -152,15 +152,17 @@ def reminders():
 	pairs = []
 	for days in reminder_days():
 		day = getdate(add_days(nowdate(), days))
-		for event in frappe.get_all(
-			"Hive Event",
-			filters={
-				"status": ("in", ("Published", "Sales Closed")),
-				"starts_on": ("between", (f"{day} 00:00:00", f"{day} 23:59:59")),
-			},
-			pluck="name",
-		):
-			pairs.append((event, days))
+		pairs.extend(
+			(event, days)
+			for event in frappe.get_all(
+				"Hive Event",
+				filters={
+					"status": ("in", ("Published", "Sales Closed")),
+					"starts_on": ("between", (f"{day} 00:00:00", f"{day} 23:59:59")),
+				},
+				pluck="name",
+			)
+		)
 	return _each(pairs, remind, "event reminders")
 
 

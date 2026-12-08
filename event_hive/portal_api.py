@@ -385,16 +385,16 @@ def calendar(
 			"url": info.page,
 		}
 	]
-	for s in sessions:
-		items.append(
-			{
-				"uid": f"{s.name}@{host}",
-				"start": get_datetime(s.starts_at),
-				"end": get_datetime(s.ends_at),
-				"summary": f"{s.title} ({ev.event_name})",
-				"location": frappe.get_cached_value("Hive Room", s.room, "room_name") if s.room else location,
-			}
-		)
+	items.extend(
+		{
+			"uid": f"{s.name}@{host}",
+			"start": get_datetime(s.starts_at),
+			"end": get_datetime(s.ends_at),
+			"summary": f"{s.title} ({ev.event_name})",
+			"location": frappe.get_cached_value("Hive Room", s.room, "room_name") if s.room else location,
+		}
+		for s in sessions
+	)
 	frappe.local.response.filename = f"{frappe.scrub(ev.event_name)}.ics"
 	frappe.local.response.filecontent = calc.ics_calendar(
 		items, get_system_timezone(), now_datetime(), ev.event_name
