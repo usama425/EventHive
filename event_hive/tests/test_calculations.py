@@ -194,17 +194,17 @@ class TestAvailability(UnitTestCase):
 
 class TestCheckIn(UnitTestCase):
 	def decide(self, **over):
-		args = dict(
-			ticket_status="Valid",
-			booking_status="Confirmed",
-			event_status="Live",
-			now=datetime(2026, 12, 20, 9, 30),
-			opens_at=datetime(2026, 12, 20, 7),
-			ends_at=datetime(2026, 12, 21, 18),
-			valid_days=[],
-			last_admitted=None,
-			allow_reentry=True,
-		)
+		args = {
+			"ticket_status": "Valid",
+			"booking_status": "Confirmed",
+			"event_status": "Live",
+			"now": datetime(2026, 12, 20, 9, 30),
+			"opens_at": datetime(2026, 12, 20, 7),
+			"ends_at": datetime(2026, 12, 21, 18),
+			"valid_days": [],
+			"last_admitted": None,
+			"allow_reentry": True,
+		}
 		args.update(over)
 		return checkin_decision(**args)
 
