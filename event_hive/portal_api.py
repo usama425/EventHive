@@ -127,11 +127,10 @@ def checkout(data: str | dict):
 	lines = data.get("lines") or []
 	if not lines:
 		frappe.throw(_("Choose at least one ticket."))
-	if offer:
-		if len(lines) > cint(offer.quantity) or any(
-			row.get("ticket_type") != offer.ticket_type for row in lines
-		):
-			frappe.throw(_("Your waitlist offer is for {0} ticket(s) of one kind.").format(offer.quantity))
+	if offer and (
+		len(lines) > cint(offer.quantity) or any(row.get("ticket_type") != offer.ticket_type for row in lines)
+	):
+		frappe.throw(_("Your waitlist offer is for {0} ticket(s) of one kind.").format(offer.quantity))
 	_check_answers(questions_of(ev.name, "Buyer"), data.get("answers"))
 	attendee_questions = questions_of(ev.name, "Each Attendee")
 	for i, row in enumerate(lines, start=1):
