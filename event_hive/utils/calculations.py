@@ -343,8 +343,10 @@ def find_clashes(sessions: list[dict]) -> list[dict]:
 					continue
 				if a.get("room") and a.get("room") == b.get("room"):
 					clashes.append({"kind": "room", "a": a["name"], "b": b["name"], "what": a["room"]})
-				for speaker in sorted(set(a.get("speakers") or []) & set(b.get("speakers") or [])):
-					clashes.append({"kind": "speaker", "a": a["name"], "b": b["name"], "what": speaker})
+				clashes.extend(
+					{"kind": "speaker", "a": a["name"], "b": b["name"], "what": speaker}
+					for speaker in sorted(set(a.get("speakers") or []) & set(b.get("speakers") or []))
+				)
 	return clashes
 
 
