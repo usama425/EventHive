@@ -166,11 +166,10 @@ def validate_registration(doc):
 				_("Row {0}: {1} is a ticket type of another event.").format(row.idx, row.ticket_type)
 			)
 		row.currency = event.currency
-		if buyer_only or not (row.attendee_name or "").strip():
-			if buyer_only or not doc.flags.from_website:
-				row.attendee_name = row.attendee_name or doc.buyer_name
-				row.attendee_email = row.attendee_email or doc.buyer_email
-				row.company = row.company or doc.company
+		if buyer_only or (not doc.flags.from_website and not (row.attendee_name or "").strip()):
+			row.attendee_name = row.attendee_name or doc.buyer_name
+			row.attendee_email = row.attendee_email or doc.buyer_email
+			row.company = row.company or doc.company
 		row.attendee_name = (row.attendee_name or "").strip()
 		row.attendee_email = (row.attendee_email or "").strip().lower()
 		if not row.attendee_name:
@@ -383,10 +382,11 @@ def get_or_create_attendee(
 	email = email.strip().lower()
 	existing = frappe.db.get_value("Hive Attendee", {"email": email}, "name")
 	if existing:
-		updates = {}
-		for field, value in (("company", company), ("job_title", job_title), ("phone", phone)):
-			if value and not frappe.db.get_value("Hive Attendee", existing, field):
-				updates[field] = value
+		updates = {
+			field: value
+			for field, value in (("company", company), ("job_title", job_title), ("phone", phone))
+			if value and not frappe.db.get_value("Hive Attendee", existing, field)
+		}
 		if updates:
 			frappe.db.set_value("Hive Attendee", existing, updates)
 		return existing
