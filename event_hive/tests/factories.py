@@ -230,7 +230,7 @@ def tickets_of(registration: str) -> list:
 
 def speaker(name: str) -> str:
 	return cfp.get_or_create_speaker(
-		name, f"{name.split()[0].lower()}.speaker@{DOMAIN}", "Speakco", "Engineer"
+		name, f"{name.split(maxsplit=1)[0].lower()}.speaker@{DOMAIN}", "Speakco", "Engineer"
 	)
 
 
