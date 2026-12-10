@@ -29,7 +29,7 @@ from frappe.utils import (
 
 from event_hive.utils import calculations as calc
 from event_hive.utils import inventory, notify
-from event_hive.utils.settings import get_settings, max_per_order, setting, tax_rules
+from event_hive.utils.settings import get_settings, setting, tax_rules
 
 PENDING = inventory.PENDING
 CLOSED = ("Cancelled", "Expired")
