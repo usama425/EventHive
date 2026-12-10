@@ -13,6 +13,7 @@ from event_hive.utils.calculations import (
 	answer_problems,
 	check_character,
 	checkin_decision,
+	checkin_window,
 	code_body,
 	find_clashes,
 	format_code,
@@ -22,6 +23,7 @@ from event_hive.utils.calculations import (
 	money,
 	net_promoter_score,
 	new_code_body,
+	new_key,
 	outstanding,
 	overlaps,
 	parse_days,
@@ -312,3 +314,17 @@ class TestCalendarFile(UnitTestCase):
 		for line in text.split("\r\n"):
 			self.assertLessEqual(len(line.encode()), 75)
 		self.assertIn("\r\n ", text)  # the long description was folded
+
+
+class TestCheckInWindowAndKeys(UnitTestCase):
+	def test_check_in_opens_before_the_start(self):
+		start, end = datetime(2026, 6, 1, 9, 0), datetime(2026, 6, 1, 17, 0)
+		self.assertEqual(checkin_window(start, end, 60), (datetime(2026, 6, 1, 8, 0), end))
+		self.assertEqual(checkin_window(start, end, -30)[0], start)
+		self.assertEqual(checkin_window(start, end, None)[0], start)
+
+	def test_keys_are_url_safe_and_unique(self):
+		keys = {new_key() for _ in range(50)}
+		self.assertEqual(len(keys), 50)
+		self.assertTrue(all(len(k) == 32 and k.replace("-", "").replace("_", "").isalnum() for k in keys))
+		self.assertEqual(len(new_key(12)), 12)
