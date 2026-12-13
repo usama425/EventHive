@@ -25,10 +25,11 @@ def send_email(
 			attachments=attachments,
 			reply_to=reply_to,
 		)
-		return True
 	except Exception:
 		frappe.log_error(title="EventHive: email failed")
 		return False
+	else:
+		return True
 
 
 def users_with_role(*role_names: str) -> list[str]:
